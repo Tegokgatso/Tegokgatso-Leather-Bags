@@ -74,6 +74,10 @@
             cursor: pointer;
         }
 
+        .profile-card {
+            background: linear-gradient(135deg, #FAF6F0, #F4ECE1);
+        }
+
         .product-image {
             width: 100%;
             height: 100%;
@@ -719,6 +723,81 @@
                 </button>
             </form>
 
+            <!-- LOGGED IN CUSTOMER -->
+            <div id="account-logged-in" class="hidden space-y-4">
+
+                <div class="profile-card border border-leather-200 rounded-xl p-5">
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-leather-900 text-amber-gold flex items-center justify-center text-2xl mb-3">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <h4 id="account-name" class="font-serif font-bold text-lg"></h4>
+                        <p id="account-email" class="text-xs text-leather-500"></p>
+                    </div>
+
+                    <div id="verification-box" class="mt-5 p-4 rounded-lg bg-amber-50 border border-amber-200">
+                        <div class="flex gap-3">
+                            <i id="verification-icon" class="fa-solid fa-envelope text-amber-700 mt-1"></i>
+                            <div class="flex-grow">
+                                <p id="verification-title" class="font-bold text-xs text-leather-900">Verify your email</p>
+                                <p id="verification-text" class="text-[11px] text-leather-700 mt-1">
+                                    We have sent a verification email to your email address.
+                                    You can continue shopping while waiting.
+                                </p>
+                            </div>
+                        </div>
+                        <div id="verification-actions" class="grid grid-cols-2 gap-2 mt-3">
+                            <button onclick="resendVerificationEmail()"
+                                    class="bg-leather-900 text-white py-2 rounded text-[10px] uppercase font-bold">
+                                Resend
+                            </button>
+                            <button onclick="checkEmailVerification(true)"
+                                    class="border border-leather-300 text-leather-800 py-2 rounded text-[10px] uppercase font-bold">
+                                Check Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <h5 class="font-serif font-bold text-sm mb-3">My Profile</h5>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between border-b border-leather-200 pb-2">
+                                <span class="text-leather-500">First Name</span>
+                                <strong id="profile-first"></strong>
+                            </div>
+                            <div class="flex justify-between border-b border-leather-200 pb-2">
+                                <span class="text-leather-500">Surname</span>
+                                <strong id="profile-surname"></strong>
+                            </div>
+                            <div class="flex justify-between border-b border-leather-200 pb-2">
+                                <span class="text-leather-500">Phone</span>
+                                <strong id="profile-phone"></strong>
+                            </div>
+                            <div class="flex justify-between border-b border-leather-200 pb-2">
+                                <span class="text-leather-500">Location</span>
+                                <strong id="profile-location"></strong>
+                            </div>
+                            <div class="flex justify-between border-b border-leather-200 pb-2">
+                                <span class="text-leather-500">City</span>
+                                <strong id="profile-city"></strong>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-leather-500">Province</span>
+                                <strong id="profile-province"></strong>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button onclick="signOutCustomer()"
+                        class="w-full border border-red-200 text-red-700 py-3 rounded-lg text-xs font-bold uppercase">
+                    Sign Out
+                </button>
+
+            </div>
+
         </div>
 
     </div>
@@ -727,11 +806,190 @@
 
 
 <!-- ============================================================
+     CHECKOUT MODAL
+============================================================ -->
+
+<div id="checkout-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
+
+    <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 bg-white w-full max-w-2xl rounded-xl shadow-2xl modal-scroll">
+
+        <div class="bg-leather-900 text-white p-6 flex justify-between items-center">
+            <div>
+                <h3 class="font-serif text-lg font-bold text-amber-gold">Complete Your Order</h3>
+                <p class="text-xs text-leather-300">Choose how you would like to receive your parcel</p>
+            </div>
+            <button onclick="closeCheckoutModal()">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <form id="checkout-form" class="p-6 space-y-5">
+
+            <div class="bg-leather-50 border border-leather-200 rounded-lg p-4">
+                <p class="text-[10px] uppercase tracking-wider text-leather-500 font-bold mb-2">Customer</p>
+                <div id="checkout-customer" class="text-sm font-semibold"></div>
+                <div id="checkout-customer-contact" class="text-xs text-leather-500 mt-1"></div>
+            </div>
+
+            <div>
+                <label class="block text-xs uppercase tracking-wider font-bold text-leather-700 mb-2">Receiving Method</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+                    <label class="border border-leather-200 rounded-lg p-4 cursor-pointer hover:border-amber-gold">
+                        <input type="radio" name="deliveryMethod" value="Courier Delivery" checked onchange="toggleDeliveryFields()">
+                        <i class="fa-solid fa-truck text-amber-gold ml-1"></i>
+                        <span class="font-semibold text-xs">Courier Delivery</span>
+                        <p class="text-[10px] text-leather-500 mt-1">Delivered to your address</p>
+                    </label>
+
+                    <label class="border border-leather-200 rounded-lg p-4 cursor-pointer hover:border-amber-gold">
+                        <input type="radio" name="deliveryMethod" value="Collection" onchange="toggleDeliveryFields()">
+                        <i class="fa-solid fa-store text-amber-gold ml-1"></i>
+                        <span class="font-semibold text-xs">Collection</span>
+                        <p class="text-[10px] text-leather-500 mt-1">Collect in person</p>
+                    </label>
+
+                    <label class="border border-leather-200 rounded-lg p-4 cursor-pointer hover:border-amber-gold">
+                        <input type="radio" name="deliveryMethod" value="Other / Arrange" onchange="toggleDeliveryFields()">
+                        <i class="fa-solid fa-comments text-amber-gold ml-1"></i>
+                        <span class="font-semibold text-xs">Other</span>
+                        <p class="text-[10px] text-leather-500 mt-1">Arrange with TegoKgatso</p>
+                    </label>
+
+                </div>
+            </div>
+
+            <div id="delivery-fields" class="space-y-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-leather-700">Delivery Address</p>
+                <input id="address-line1" required placeholder="Street address / house number"
+                       class="w-full border border-leather-200 rounded-lg px-4 py-3 text-sm">
+                <input id="address-suburb" required placeholder="Suburb"
+                       class="w-full border border-leather-200 rounded-lg px-4 py-3 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <input id="address-city" required placeholder="City / Town"
+                           class="border border-leather-200 rounded-lg px-4 py-3 text-sm">
+                    <input id="address-postal" required placeholder="Postal code"
+                           class="border border-leather-200 rounded-lg px-4 py-3 text-sm">
+                </div>
+                <input id="address-province" required placeholder="Province"
+                       class="w-full border border-leather-200 rounded-lg px-4 py-3 text-sm">
+            </div>
+
+            <div>
+                <label class="block text-xs uppercase tracking-wider font-bold text-leather-700 mb-2">Order Notes (optional)</label>
+                <textarea id="order-notes" rows="3" placeholder="Anything we should know?"
+                          class="w-full border border-leather-200 rounded-lg px-4 py-3 text-sm"></textarea>
+            </div>
+
+            <div class="bg-leather-900 text-white rounded-lg p-5">
+                <div id="checkout-summary" class="space-y-2 text-xs"></div>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 p-3 rounded-lg text-xs text-leather-700">
+                <i class="fa-solid fa-circle-info text-amber-gold mr-1"></i>
+                Your order will be securely recorded.
+                Payment status starts as <strong>Awaiting Payment</strong>.
+                TegoKgatso will contact you with payment instructions.
+            </div>
+
+            <div id="checkout-error" class="hidden text-xs text-red-700 bg-red-50 p-3 rounded"></div>
+
+            <button id="place-order-btn" type="submit"
+                    class="w-full bg-amber-gold hover:bg-yellow-500 text-leather-900 py-3.5 rounded-lg font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Place Order via WhatsApp</span>
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================================
+     ORDER SUCCESS
+============================================================ -->
+
+<div id="success-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <div class="relative bg-white w-full max-w-md rounded-xl shadow-2xl p-8 text-center">
+
+        <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h3 class="font-serif text-xl font-bold text-leather-900">Order Received</h3>
+
+        <p class="text-sm text-leather-600 mt-2">
+            Thank you. Your order has been successfully received by TegoKgatso Leather Bags.
+        </p>
+
+        <p class="text-xs text-leather-500 mt-4">Order reference</p>
+        <p id="success-order-id" class="font-mono font-bold text-leather-900 mt-1"></p>
+
+        <p class="text-xs text-leather-500 mt-4">Your order details have been saved to the database.</p>
+
+        <button id="success-whatsapp-btn" type="button"
+                class="mt-5 w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg text-xs font-bold uppercase flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            Send Order On WhatsApp
+        </button>
+
+        <button onclick="closeSuccessModal()"
+                class="mt-3 w-full bg-leather-900 text-white py-3 rounded-lg text-xs font-bold uppercase">
+            Continue Shopping
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================================
+     TOAST
+============================================================ -->
+
+<div id="toast" class="fixed bottom-5 right-5 z-[100] hidden">
+    <div id="toast-inner" class="bg-leather-900 text-white px-5 py-4 rounded-lg shadow-2xl max-w-sm">
+        <div class="flex gap-3">
+            <i id="toast-icon" class="fa-solid fa-check text-amber-gold mt-1"></i>
+            <div>
+                <p id="toast-title" class="font-bold text-sm"></p>
+                <p id="toast-message" class="text-xs text-leather-200 mt-1"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================
      CATALOG & COLOUR VARIANT LOGIC
 ============================================================ -->
 
 <script>
-    const WHATSAPP_NUMBER = "27000000000";
+    const WHATSAPP_NUMBER = "27658693811";
+
+    /* Firebase (loaded after the collection is on screen, see bottom) */
+    const firebaseConfig = {
+        apiKey: "AIzaSyA3yTdx__mL8JxJZqETU7C-R2pK5mKDBKU",
+        authDomain: "tegokgatso-leather-bags.firebaseapp.com",
+        projectId: "tegokgatso-leather-bags",
+        storageBucket: "tegokgatso-leather-bags.firebasestorage.app",
+        messagingSenderId: "715889522973",
+        appId: "1:715889522973:web:f49ae557ae469ff58449f4",
+        measurementId: "G-4PPZNHMRR4"
+    };
+
+    let fb = {};
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let currentProfile = null;
 
     const products = [
         {
@@ -926,7 +1184,15 @@
     const selectedColorIndex = {};
     products.forEach(p => { selectedColorIndex[p.id] = 0; });
 
-    let cart = JSON.parse(localStorage.getItem("tegokgatso_cart") || "[]");
+    let cart = [];
+    try {
+        cart = JSON.parse(localStorage.getItem("tegokgatso_cart") || "[]");
+        if (!Array.isArray(cart)) cart = [];
+    } catch (_) {
+        cart = [];
+    }
+    // Drop items saved by the old website version (different format) or removed products
+    cart = cart.filter(item => item && item.skuKey && products.some(p => p.id === item.productId));
     let currentFilter = "all";
     let modalProductId = null;
     let modalActiveIdx = 0;
@@ -1200,19 +1466,287 @@
         }
     }
 
-    function beginCheckout() {
-        if (cart.length === 0) return;
-        let total = 0;
-        const lines = cart.map(item => {
-            const p = products.find(prod => prod.id === item.productId);
-            if (!p) return "";
-            const sub = p.price * item.qty;
-            total += sub;
-            return `- ${p.name} [${item.colorLabel}] (x${item.qty}) - ${formatZAR(sub)}`;
-        }).filter(Boolean);
+    /* ============================================================
+       HELPERS
+    ============================================================ */
 
-        const message = `Hello TegoKgatso Leather Bags! I would like to order:\n\n${lines.join("\n")}\n\nTotal: ${formatZAR(total)}`;
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    function esc(s) {
+        return String(s ?? "").replace(/[&<>"']/g, m => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+        }[m]));
+    }
+
+    function showToast(title, message, success = true) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-title").innerText = title;
+        document.getElementById("toast-message").innerText = message;
+        document.getElementById("toast-icon").className = success
+            ? "fa-solid fa-check text-amber-gold mt-1"
+            : "fa-solid fa-circle-exclamation text-red-400 mt-1";
+        toast.classList.remove("hidden");
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => toast.classList.add("hidden"), 6000);
+    }
+
+    /* Shows a message and returns false if Firebase has not loaded yet */
+    function firebaseReady() {
+        if (auth && db) return true;
+        showToast(
+            "Still Connecting",
+            "We are still connecting to our secure server. Please check your internet connection and try again in a moment.",
+            false
+        );
+        return false;
+    }
+
+    function closeCart() {
+        document.getElementById("cart-modal").classList.add("invisible", "opacity-0", "pointer-events-none");
+        document.getElementById("cart-panel").classList.add("translate-x-full");
+    }
+
+    /* Cart lines with name, colour and price looked up from the catalogue */
+    function orderLines() {
+        return cart.map(item => {
+            const p = products.find(prod => prod.id === item.productId);
+            if (!p) return null;
+            return {
+                title: `${p.name} [${item.colorLabel}]`,
+                img: item.image,
+                qty: item.qty,
+                price: p.price
+            };
+        }).filter(Boolean);
+    }
+
+    function orderTotal() {
+        return orderLines().reduce((sum, l) => sum + l.price * l.qty, 0);
+    }
+
+
+    /* ============================================================
+       CHECKOUT
+    ============================================================ */
+
+    function beginCheckout() {
+
+        if (!cart.length) {
+            showToast("Bag is Empty", "Please add products to your bag before checking out.", false);
+            return;
+        }
+
+        if (!currentUser) {
+            closeCart();
+            openAccountModal();
+            if (!firebaseReady()) return;
+            showToast("Account Required", "Please sign in or create an account to proceed to checkout.", false);
+            return;
+        }
+
+        const firstName = currentProfile?.firstName || currentUser.displayName || "Customer";
+        const surname = currentProfile?.surname || "";
+
+        document.getElementById("checkout-customer").innerText = `${firstName} ${surname}`.trim();
+        document.getElementById("checkout-customer-contact").innerText =
+            `${currentUser.email} | ${currentProfile?.phone || "No phone"}`;
+
+        if (currentProfile) {
+            if (currentProfile.location) document.getElementById("address-suburb").value = currentProfile.location;
+            if (currentProfile.city) document.getElementById("address-city").value = currentProfile.city;
+            if (currentProfile.province) document.getElementById("address-province").value = currentProfile.province;
+        }
+
+        const lines = orderLines();
+        const total = orderTotal();
+
+        document.getElementById("checkout-summary").innerHTML = `
+            <p class="font-bold border-b border-leather-800 pb-2 mb-2 text-amber-gold">ITEMS IN ORDER:</p>
+            ${lines.map(l => `
+                <div class="flex justify-between gap-4">
+                    <span>${esc(l.title)} (x${l.qty})</span>
+                    <span>${esc(formatZAR(l.price * l.qty))}</span>
+                </div>
+            `).join("")}
+            <div class="flex justify-between border-t border-leather-800 pt-2 mt-2 font-bold text-amber-gold">
+                <span>TOTAL</span>
+                <span>${esc(formatZAR(total))}</span>
+            </div>
+        `;
+
+        closeCart();
+
+        const modal = document.getElementById("checkout-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        toggleDeliveryFields();
+    }
+
+    function closeCheckoutModal() {
+        const modal = document.getElementById("checkout-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+    }
+
+    function toggleDeliveryFields() {
+        const selectedMethod = document.querySelector('input[name="deliveryMethod"]:checked')?.value;
+        const deliveryFields = document.getElementById("delivery-fields");
+        const inputs = deliveryFields.querySelectorAll("input");
+
+        if (selectedMethod === "Courier Delivery") {
+            deliveryFields.classList.remove("hidden");
+            inputs.forEach(i => i.setAttribute("required", "true"));
+        } else {
+            deliveryFields.classList.add("hidden");
+            inputs.forEach(i => i.removeAttribute("required"));
+        }
+    }
+
+
+    /* ============================================================
+       PLACE ORDER + WHATSAPP
+    ============================================================ */
+
+    document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        if (!currentUser) {
+            showToast("Account Required", "Please sign in before placing an order.", false);
+            return;
+        }
+        if (!firebaseReady()) return;
+
+        const btn = document.getElementById("place-order-btn");
+        const errBox = document.getElementById("checkout-error");
+
+        errBox.classList.add("hidden");
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Placing Order...`;
+
+        // Open the WhatsApp window now (directly from the click) so pop-up
+        // blockers don't stop it after the database save finishes.
+        const waWindow = window.open("", "_blank");
+
+        try {
+
+            const deliveryMethod = document.querySelector('input[name="deliveryMethod"]:checked').value;
+            const notes = document.getElementById("order-notes").value.trim();
+
+            let addressData = null;
+            if (deliveryMethod === "Courier Delivery") {
+                addressData = {
+                    line1: document.getElementById("address-line1").value.trim(),
+                    suburb: document.getElementById("address-suburb").value.trim(),
+                    city: document.getElementById("address-city").value.trim(),
+                    postal: document.getElementById("address-postal").value.trim(),
+                    province: document.getElementById("address-province").value.trim()
+                };
+            }
+
+            const firstName = currentProfile?.firstName || currentUser.displayName || "Customer";
+            const surname = currentProfile?.surname || "";
+            const fullName = `${firstName} ${surname}`.trim();
+            const phone = currentProfile?.phone || "N/A";
+
+            const lines = orderLines();
+            const total = orderTotal();
+
+            const orderData = {
+                userId: currentUser.uid,
+                customerName: fullName,
+                customerEmail: currentUser.email,
+                customerPhone: phone,
+                whatsappRecipient: WHATSAPP_NUMBER,
+                items: lines.map(l => ({
+                    title: l.title,
+                    img: l.img,
+                    qty: l.qty,
+                    price: l.price
+                })),
+                totalPricedAmount: total,
+                hasUnpricedItems: false,
+                deliveryMethod: deliveryMethod,
+                address: addressData,
+                notes: notes,
+                status: "Awaiting Payment",
+                createdAt: fb.serverTimestamp()
+            };
+
+            const docRef = await fb.addDoc(fb.collection(db, "orders"), orderData);
+            const orderId = docRef.id;
+
+            /* ---------------- WHATSAPP MESSAGE ---------------- */
+
+            let message = `*NEW ORDER - TEGOKGATSO LEATHER BAGS*\n`;
+            message += `*Order ID:* ${orderId}\n\n`;
+
+            message += `*Customer Details:*\n`;
+            message += `• Name: ${fullName}\n`;
+            message += `• Email: ${currentUser.email}\n`;
+            message += `• Phone: ${phone}\n\n`;
+
+            message += `*Order Items:*\n`;
+            lines.forEach((l, index) => {
+                message += `${index + 1}. ${l.title} (Qty: ${l.qty}) - ${formatZAR(l.price * l.qty)}\n`;
+            });
+
+            message += `\n*Total:* ${formatZAR(total)}\n`;
+            message += `\n*Receiving Method:* ${deliveryMethod}\n`;
+
+            if (deliveryMethod === "Courier Delivery" && addressData) {
+                message += `*Delivery Address:*\n`;
+                message += `${addressData.line1}, ${addressData.suburb}, ${addressData.city}, ${addressData.province}, ${addressData.postal}\n`;
+            }
+
+            if (notes) {
+                message += `\n*Order Notes:* ${notes}\n`;
+            }
+
+            message += `\nThank you! Please provide payment instructions to finalize the order.`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+            document.getElementById("success-order-id").innerText = orderId;
+            document.getElementById("success-whatsapp-btn").onclick = () => window.open(waUrl, "_blank");
+
+            closeCheckoutModal();
+
+            cart = [];
+            saveCart();
+
+            document.getElementById("order-notes").value = "";
+
+            const successModal = document.getElementById("success-modal");
+            successModal.classList.remove("hidden");
+            successModal.classList.add("flex");
+
+            if (waWindow && !waWindow.closed) {
+                waWindow.location.href = waUrl;
+            } else {
+                window.open(waUrl, "_blank");
+            }
+
+        } catch (err) {
+
+            console.error("Error placing order:", err);
+            if (waWindow && !waWindow.closed) waWindow.close();
+            errBox.innerText = "Error placing order: " + err.message;
+            errBox.classList.remove("hidden");
+
+        } finally {
+
+            btn.disabled = false;
+            btn.innerHTML = `
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Place Order via WhatsApp</span>
+            `;
+        }
+    });
+
+    function closeSuccessModal() {
+        const modal = document.getElementById("success-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
     }
 
     function connectToWhatsApp() {
@@ -1224,10 +1758,20 @@
         document.getElementById("mobile-menu").classList.toggle("hidden");
     }
 
+    /* ============================================================
+       ACCOUNT MODAL
+    ============================================================ */
+
     function openAccountModal() {
         const modal = document.getElementById("account-modal");
         modal.classList.remove("hidden");
         modal.classList.add("flex");
+
+        if (currentUser) {
+            showLoggedInAccount();
+        } else {
+            showCustomerSignIn();
+        }
     }
 
     function closeAccountModal() {
@@ -1236,26 +1780,383 @@
         modal.classList.remove("flex");
     }
 
+    const TAB_ACTIVE = "py-2 rounded bg-leather-900 text-white text-xs uppercase tracking-wider font-bold";
+    const TAB_INACTIVE = "py-2 rounded border border-leather-200 text-leather-800 text-xs uppercase tracking-wider font-bold";
+
     function showAuthTab(tab) {
+        clearAuthMessages();
+
+        document.getElementById("reset-form").classList.add("hidden");
+        document.getElementById("account-logged-in").classList.add("hidden");
+        document.getElementById("auth-tabs").classList.remove("hidden");
+
         document.getElementById("signin-form").classList.toggle("hidden", tab !== "signin");
         document.getElementById("signup-form").classList.toggle("hidden", tab !== "signup");
-        document.getElementById("reset-form").classList.add("hidden");
 
-        const signinTab = document.getElementById("signin-tab");
-        const signupTab = document.getElementById("signup-tab");
-        if (tab === "signin") {
-            signinTab.className = "py-2 rounded bg-leather-900 text-white text-xs uppercase tracking-wider font-bold";
-            signupTab.className = "py-2 rounded border border-leather-200 text-leather-800 text-xs uppercase tracking-wider font-bold";
-        } else {
-            signupTab.className = "py-2 rounded bg-leather-900 text-white text-xs uppercase tracking-wider font-bold";
-            signinTab.className = "py-2 rounded border border-leather-200 text-leather-800 text-xs uppercase tracking-wider font-bold";
-        }
+        document.getElementById("signin-tab").className = tab === "signin" ? TAB_ACTIVE : TAB_INACTIVE;
+        document.getElementById("signup-tab").className = tab === "signup" ? TAB_ACTIVE : TAB_INACTIVE;
+    }
+
+    function showCustomerSignIn() {
+        showAuthTab("signin");
     }
 
     function showPasswordReset() {
+        clearAuthMessages();
+
+        document.getElementById("auth-tabs").classList.add("hidden");
         document.getElementById("signin-form").classList.add("hidden");
         document.getElementById("signup-form").classList.add("hidden");
+        document.getElementById("account-logged-in").classList.add("hidden");
         document.getElementById("reset-form").classList.remove("hidden");
+
+        const signinEmail = document.getElementById("signin-email").value.trim();
+        if (signinEmail) document.getElementById("reset-email").value = signinEmail;
+    }
+
+    function showLoggedInAccount() {
+        if (!currentUser) {
+            showCustomerSignIn();
+            return;
+        }
+
+        clearAuthMessages();
+
+        document.getElementById("auth-tabs").classList.add("hidden");
+        document.getElementById("signin-form").classList.add("hidden");
+        document.getElementById("signup-form").classList.add("hidden");
+        document.getElementById("reset-form").classList.add("hidden");
+        document.getElementById("account-logged-in").classList.remove("hidden");
+
+        const firstName = currentProfile?.firstName || currentUser.displayName || "Customer";
+        const surname = currentProfile?.surname || "";
+
+        document.getElementById("account-name").innerText = `${firstName} ${surname}`.trim();
+        document.getElementById("account-email").innerText = currentUser.email || "";
+
+        document.getElementById("profile-first").innerText = currentProfile?.firstName || currentUser.displayName || "";
+        document.getElementById("profile-surname").innerText = currentProfile?.surname || "";
+        document.getElementById("profile-phone").innerText = currentProfile?.phone || "";
+        document.getElementById("profile-location").innerText = currentProfile?.location || "";
+        document.getElementById("profile-city").innerText = currentProfile?.city || "";
+        document.getElementById("profile-province").innerText = currentProfile?.province || "";
+
+        const box = document.getElementById("verification-box");
+        const title = document.getElementById("verification-title");
+        const text = document.getElementById("verification-text");
+        const icon = document.getElementById("verification-icon");
+        const actions = document.getElementById("verification-actions");
+
+        if (currentUser.emailVerified) {
+            box.className = "mt-5 p-4 rounded-lg bg-green-50 border border-green-200";
+            icon.className = "fa-solid fa-circle-check text-green-700 mt-1";
+            title.className = "font-bold text-xs text-green-900";
+            title.innerText = "Email verified";
+            text.className = "text-[11px] text-green-700 mt-1";
+            text.innerText = "Your email address has been successfully verified.";
+            actions.classList.add("hidden");
+        } else {
+            box.className = "mt-5 p-4 rounded-lg bg-amber-50 border border-amber-200";
+            icon.className = "fa-solid fa-envelope text-amber-700 mt-1";
+            title.className = "font-bold text-xs text-leather-900";
+            title.innerText = "Verify your email";
+            text.className = "text-[11px] text-leather-700 mt-1";
+            text.innerText = "We have sent a verification email to your email address. You can continue shopping while waiting.";
+            actions.classList.remove("hidden");
+        }
+    }
+
+    function updateAccountLabel() {
+        const label = document.getElementById("account-label");
+        if (!label) return;
+        label.innerText = currentUser
+            ? (currentProfile?.firstName || currentUser.displayName || "Account")
+            : "Account";
+    }
+
+
+    /* ============================================================
+       CUSTOMER AUTHENTICATION
+    ============================================================ */
+
+    const customerProfileRef = uid => fb.doc(db, "customers", uid);
+
+    function clearAuthMessages() {
+        document.getElementById("signin-error")?.classList.add("hidden");
+        document.getElementById("signup-error")?.classList.add("hidden");
+        document.getElementById("reset-message")?.classList.add("hidden");
+    }
+
+    function setAuthMessage(id, message, success = false) {
+        const box = document.getElementById(id);
+        if (!box) return;
+        box.innerText = message;
+        box.classList.remove("hidden", "text-red-700", "bg-red-50", "text-green-700", "bg-green-50");
+        box.classList.add(success ? "text-green-700" : "text-red-700");
+        box.classList.add(success ? "bg-green-50" : "bg-red-50");
+    }
+
+    function setAuthButtonLoading(buttonId, loading, text) {
+        const button = document.getElementById(buttonId);
+        if (!button) return;
+        button.disabled = loading;
+        button.innerText = loading ? "Please wait..." : text;
+        button.classList.toggle("opacity-60", loading);
+        button.classList.toggle("cursor-not-allowed", loading);
+    }
+
+    document.getElementById("signin-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("signin-email").value.trim();
+        const password = document.getElementById("signin-password").value;
+
+        if (!email || !password) return;
+        if (!firebaseReady()) return;
+
+        setAuthButtonLoading("signin-btn", true, "Sign In");
+
+        try {
+            const credential = await fb.signInWithEmailAndPassword(auth, email, password);
+            currentUser = credential.user;
+
+            try { await fb.reload(currentUser); } catch (_) { /* continue */ }
+
+            currentUser = auth.currentUser;
+            if (!currentUser) throw new Error("Login completed but the customer session could not be loaded.");
+
+            const profileSnap = await fb.getDoc(customerProfileRef(currentUser.uid));
+            currentProfile = profileSnap.exists() ? profileSnap.data() : null;
+
+            document.getElementById("signin-password").value = "";
+
+            showLoggedInAccount();
+            updateAccountLabel();
+            showToast("Welcome Back", `You are now signed in as ${currentUser.email}.`, true);
+
+        } catch (error) {
+            console.error("Customer sign-in error:", error);
+
+            let message = "Unable to sign in. Please check your email and password.";
+            if (["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(error.code)) {
+                message = "Incorrect email or password.";
+            } else if (error.code === "auth/invalid-email") {
+                message = "Please enter a valid email address.";
+            } else if (error.code === "auth/too-many-requests") {
+                message = "Too many login attempts. Please wait a moment and try again.";
+            } else if (error.code === "auth/network-request-failed") {
+                message = "Network error. Please check your internet connection and try again.";
+            } else if (error.message) {
+                message = error.message;
+            }
+            setAuthMessage("signin-error", message, false);
+
+        } finally {
+            setAuthButtonLoading("signin-btn", false, "Sign In");
+        }
+    });
+
+    document.getElementById("signup-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const firstName = document.getElementById("signup-first").value.trim();
+        const surname = document.getElementById("signup-surname").value.trim();
+        const email = document.getElementById("signup-email").value.trim();
+        const phone = document.getElementById("signup-phone").value.trim();
+        const location = document.getElementById("signup-location").value.trim();
+        const city = document.getElementById("signup-city").value.trim();
+        const province = document.getElementById("signup-province").value.trim();
+        const password = document.getElementById("signup-password").value;
+
+        if (!firebaseReady()) return;
+
+        setAuthButtonLoading("signup-btn", true, "Create Account");
+
+        try {
+            const credential = await fb.createUserWithEmailAndPassword(auth, email, password);
+            currentUser = credential.user;
+
+            await fb.updateProfile(currentUser, { displayName: firstName });
+
+            const profileData = {
+                uid: currentUser.uid,
+                firstName, surname, email, phone, location, city, province,
+                createdAt: fb.serverTimestamp()
+            };
+
+            await fb.setDoc(customerProfileRef(currentUser.uid), profileData, { merge: true });
+            currentProfile = { ...profileData, createdAt: null };
+
+            try {
+                await fb.sendEmailVerification(currentUser);
+            } catch (verificationError) {
+                console.warn("Verification email could not be sent:", verificationError);
+            }
+
+            document.getElementById("signup-form").reset();
+
+            showLoggedInAccount();
+            updateAccountLabel();
+            showToast("Account Created", "Your customer account has been created successfully.", true);
+
+        } catch (error) {
+            console.error("Customer signup error:", error);
+
+            let message = "Unable to create your account. Please try again.";
+            if (error.code === "auth/email-already-in-use") {
+                message = "An account with this email already exists. Please sign in instead.";
+            } else if (error.code === "auth/weak-password") {
+                message = "Password must be at least 6 characters.";
+            } else if (error.code === "auth/invalid-email") {
+                message = "Please enter a valid email address.";
+            } else if (error.code === "auth/network-request-failed") {
+                message = "Network error. Please check your internet connection and try again.";
+            } else if (error.message) {
+                message = error.message;
+            }
+            setAuthMessage("signup-error", message, false);
+
+        } finally {
+            setAuthButtonLoading("signup-btn", false, "Create Account");
+        }
+    });
+
+    document.getElementById("reset-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("reset-email").value.trim();
+        const messageBox = document.getElementById("reset-message");
+
+        if (!email) return;
+        if (!firebaseReady()) return;
+
+        try {
+            await fb.sendPasswordResetEmail(auth, email);
+            messageBox.innerText = "Password reset email sent. Please check your inbox and spam folder.";
+            messageBox.className = "text-xs p-3 rounded text-green-700 bg-green-50";
+        } catch (error) {
+            console.error("Password reset error:", error);
+            messageBox.innerText = error.code === "auth/user-not-found"
+                ? "No customer account was found with this email address."
+                : "We could not send the reset email. Please check the email address and try again.";
+            messageBox.className = "text-xs p-3 rounded text-red-700 bg-red-50";
+        }
+    });
+
+    async function checkEmailVerification(showMessage = false) {
+        if (!auth || !auth.currentUser) return;
+        try {
+            await fb.reload(auth.currentUser);
+            currentUser = auth.currentUser;
+            if (currentUser.emailVerified) {
+                showLoggedInAccount();
+                if (showMessage) showToast("Email Verified", "Your email address is now verified.", true);
+            } else if (showMessage) {
+                showToast("Not Verified Yet", "Please check your email and click the verification link.", false);
+            }
+        } catch (error) {
+            console.error("Verification check error:", error);
+            if (showMessage) showToast("Verification Check Failed", "Please try again.", false);
+        }
+    }
+
+    async function resendVerificationEmail() {
+        if (!auth || !auth.currentUser) {
+            showCustomerSignIn();
+            return;
+        }
+        try {
+            await fb.sendEmailVerification(auth.currentUser);
+            showToast("Verification Sent", "A new verification email has been sent.", true);
+        } catch (error) {
+            console.error("Resend verification error:", error);
+            showToast("Could Not Send", "Please wait a moment and try again.", false);
+        }
+    }
+
+    async function signOutCustomer() {
+        try {
+            if (!firebaseReady()) return;
+            await fb.signOut(auth);
+            currentUser = null;
+            currentProfile = null;
+            showCustomerSignIn();
+            updateAccountLabel();
+            showToast("Signed Out", "You have been signed out of your customer account.", true);
+        } catch (error) {
+            console.error("Customer sign-out error:", error);
+            showToast("Sign Out Failed", "Please try again.", false);
+        }
+    }
+
+    /* Restore the customer session whenever the page loads */
+    async function handleAuthChange(user) {
+        currentUser = user || null;
+        currentProfile = null;
+
+        if (user) {
+            try {
+                const profileSnap = await fb.getDoc(customerProfileRef(user.uid));
+                currentProfile = profileSnap.exists() ? profileSnap.data() : null;
+            } catch (error) {
+                console.error("Could not load customer profile:", error);
+            }
+        }
+
+        updateAccountLabel();
+
+        const modal = document.getElementById("account-modal");
+        if (modal && !modal.classList.contains("hidden")) {
+            if (currentUser) showLoggedInAccount();
+            else showCustomerSignIn();
+        }
+    }
+
+    /* Load Firebase after the collection is already on screen,
+       so the bags still appear if Firebase is slow or blocked. */
+    async function loadFirebase() {
+        try {
+            const FB = "https://www.gstatic.com/firebasejs/10.8.0/";
+            const [fbApp, fbAuth, fbStore] = await Promise.all([
+                import(FB + "firebase-app.js"),
+                import(FB + "firebase-auth.js"),
+                import(FB + "firebase-firestore.js")
+            ]);
+
+            fb = {
+                initializeApp: fbApp.initializeApp,
+                getAuth: fbAuth.getAuth,
+                createUserWithEmailAndPassword: fbAuth.createUserWithEmailAndPassword,
+                signInWithEmailAndPassword: fbAuth.signInWithEmailAndPassword,
+                onAuthStateChanged: fbAuth.onAuthStateChanged,
+                signOut: fbAuth.signOut,
+                updateProfile: fbAuth.updateProfile,
+                sendEmailVerification: fbAuth.sendEmailVerification,
+                sendPasswordResetEmail: fbAuth.sendPasswordResetEmail,
+                reload: fbAuth.reload,
+                getFirestore: fbStore.getFirestore,
+                doc: fbStore.doc,
+                setDoc: fbStore.setDoc,
+                getDoc: fbStore.getDoc,
+                addDoc: fbStore.addDoc,
+                collection: fbStore.collection,
+                serverTimestamp: fbStore.serverTimestamp
+            };
+
+            const app = fb.initializeApp(firebaseConfig);
+            auth = fb.getAuth(app);
+            db = fb.getFirestore(app);
+
+            fb.onAuthStateChanged(auth, handleAuthChange);
+
+        } catch (error) {
+            console.error("Firebase could not be loaded:", error);
+            showToast(
+                "Offline Mode",
+                "You can browse the collection, but sign in and checkout need an internet connection. Please refresh the page to try again.",
+                false
+            );
+        }
     }
 
     function togglePasswordVisibility(inputId, iconId) {
@@ -1272,7 +2173,8 @@
 
     renderProducts();
     updateCartUI();
+    loadFirebase();
 </script>
 
 </body>
-</html>
+</html>s
