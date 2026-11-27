@@ -61,7 +61,7 @@
         }
 
         .modal-scroll {
-            max-height: 90vh;
+            max-height: 92vh;
             overflow-y: auto;
         }
 
@@ -74,33 +74,39 @@
             cursor: pointer;
         }
 
-        .profile-card {
-            background: linear-gradient(135deg, #FAF6F0, #F4ECE1);
-        }
-
-        /* object-contain keeps the complete bag visible without cropping */
         .product-image {
             width: 100%;
             height: 100%;
             object-fit: contain;
             object-position: center;
-            padding: 6px;
-            transition: transform 700ms ease;
+            padding: 8px;
+            transition: transform 600ms ease;
             cursor: pointer;
         }
 
         @media (min-width: 640px) {
-            .product-image { padding: 12px; }
+            .product-image { padding: 14px; }
         }
 
         .product-card:hover .product-image {
-            transform: scale(1.05);
+            transform: scale(1.04);
         }
 
         .product-image-container {
             aspect-ratio: 4 / 5;
             overflow: hidden;
             background: #F4ECE1;
+        }
+
+        .color-thumb {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            background: #F4ECE1;
+            border-radius: 4px;
+            padding: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
     </style>
 </head>
@@ -202,8 +208,8 @@
 <section class="relative min-h-[75vh] sm:min-h-[85vh] flex items-center justify-center bg-leather-900 overflow-hidden">
 
     <div class="absolute inset-0 z-0">
-        <img src="WhatsApp Image 2026-09-09 at 16.46.50 (1).jpeg"
-             alt="TegoKgatso Leather Bag"
+        <img src="Kwanza urban backpack.jpeg"
+             alt="Kwanza urban backpack"
              class="w-full h-full object-contain object-center opacity-30 scale-105">
         <div class="hero-gradient absolute inset-0"></div>
     </div>
@@ -217,7 +223,7 @@
         </div>
 
         <h1 class="font-serif text-3xl sm:text-5xl md:text-7xl text-leather-50 font-bold tracking-tight mb-4 sm:mb-6 leading-tight">
-            TIMELESS & GENUINE
+            TIMELESS &amp; GENUINE
         </h1>
 
         <p class="text-leather-200 text-xs sm:text-base md:text-lg max-w-2xl mx-auto mb-8 sm:mb-10 font-light leading-relaxed">
@@ -293,28 +299,33 @@
     <div class="flex justify-center flex-wrap gap-2 mb-8 sm:mb-12">
 
         <button onclick="filterProducts('all', this)"
-                class="filter-btn bg-leather-900 text-leather-50 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold">
+                class="filter-btn bg-leather-900 text-leather-50 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold transition">
             All Models
         </button>
 
         <button onclick="filterProducts('backpack', this)"
-                class="filter-btn bg-white text-leather-800 border border-leather-200 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold">
+                class="filter-btn bg-white text-leather-800 border border-leather-200 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold transition">
             Backpacks
         </button>
 
         <button onclick="filterProducts('briefcase', this)"
-                class="filter-btn bg-white text-leather-800 border border-leather-200 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold">
-            Briefcases & Satchels
+                class="filter-btn bg-white text-leather-800 border border-leather-200 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold transition">
+            Briefcases &amp; Satchels
+        </button>
+
+        <button onclick="filterProducts('tote', this)"
+                class="filter-btn bg-white text-leather-800 border border-leather-200 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold transition">
+            Totes &amp; Handbags
         </button>
 
         <button onclick="filterProducts('duffel', this)"
-                class="filter-btn bg-white text-leather-800 border border-leather-200 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold">
+                class="filter-btn bg-white text-leather-800 border border-leather-200 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold transition">
             Travel Duffels
         </button>
 
     </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8" id="product-grid"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8" id="product-grid"></div>
 
 </section>
 
@@ -330,11 +341,11 @@
         <div class="relative">
 
             <div class="grid grid-cols-2 gap-3 sm:gap-4">
-                <img src="WhatsApp Image 2026-09-09 at 16.46.50 (1).jpeg"
-                     alt="Leather Detail 1"
+                <img src="Kwanza urban backpack.jpeg"
+                     alt="Kwanza urban backpack"
                      class="rounded-sm object-contain h-48 sm:h-64 w-full shadow-lg border border-leather-800 bg-leather-800">
-                <img src="WhatsApp Image 2026-09-09 at 16.46.51.jpeg"
-                     alt="Leather Detail 2"
+                <img src="LETHOKUHLE Dual-Zip laptop bag.jpeg"
+                     alt="LETHOKUHLE Dual-Zip laptop bag"
                      class="rounded-sm object-contain h-48 sm:h-64 w-full shadow-lg border border-leather-800 bg-leather-800 mt-4 sm:mt-8">
             </div>
 
@@ -390,50 +401,6 @@
 
 
 <!-- ============================================================
-     VIP LIST (Growth Engine: saves to the TegoKgatso sheet)
-============================================================ -->
-
-<section id="vip" class="bg-leather-800 border-t border-leather-700 py-14 sm:py-20 text-leather-100">
-    <div class="max-w-xl mx-auto px-4 sm:px-6 text-center">
-        <p class="text-amber-gold font-semibold tracking-[0.2em] text-[10px] sm:text-xs uppercase mb-2">TegoKgatso VIP List</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-leather-50 mb-3 leading-tight">Be First To See New Bags</h2>
-        <p class="text-leather-200 text-xs sm:text-sm font-light mb-8">
-            Join our VIP list and we'll WhatsApp you when new pieces arrive, or tell us which bag you're looking for and we'll help you choose.
-        </p>
-        <form data-growth-form data-whatsapp="27658693811"
-              data-thanks="Welcome to the TegoKgatso VIP list! We'll be in touch on WhatsApp soon."
-              class="grid gap-3 text-left">
-            <input name="name" required autocomplete="name" placeholder="Your name"
-                   class="w-full bg-leather-900 border border-leather-700 text-leather-50 placeholder-leather-300 px-4 py-3 rounded-sm text-sm focus:outline-none focus:border-amber-gold">
-            <input name="phone" type="tel" required autocomplete="tel" placeholder="WhatsApp number"
-                   class="w-full bg-leather-900 border border-leather-700 text-leather-50 placeholder-leather-300 px-4 py-3 rounded-sm text-sm focus:outline-none focus:border-amber-gold">
-            <input name="email" type="email" autocomplete="email" placeholder="Email (optional)"
-                   class="w-full bg-leather-900 border border-leather-700 text-leather-50 placeholder-leather-300 px-4 py-3 rounded-sm text-sm focus:outline-none focus:border-amber-gold">
-            <select name="service"
-                    class="w-full bg-leather-900 border border-leather-700 text-leather-50 px-4 py-3 rounded-sm text-sm focus:outline-none focus:border-amber-gold">
-                <option value="New collection updates">Just send me new arrivals</option>
-                <option>Backpack</option>
-                <option>Briefcase / laptop bag</option>
-                <option>Duffel / travel bag</option>
-                <option>Gift for someone</option>
-                <option>Corporate or bulk order</option>
-            </select>
-            <button type="submit"
-                    class="w-full bg-amber-gold text-leather-900 px-4 py-3 rounded-sm font-bold text-xs uppercase tracking-wider hover:bg-yellow-500 transition">
-                Join The VIP List
-            </button>
-            <p class="text-[10px] text-leather-300 text-center">We only use your details to contact you about TegoKgatso bags.</p>
-        </form>
-    </div>
-</section>
-
-<style>
-    #vip .gf-thanks { background:#2C1A09; border:1px solid #D4AF37; color:#FAF6F0; padding:20px; border-radius:2px; text-align:center; font-size:14px; line-height:1.9; }
-    #vip .gf-wa { display:inline-block; margin-top:10px; background:#25D366; color:#fff; padding:10px 18px; border-radius:2px; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.08em; text-decoration:none; }
-</style>
-
-
-<!-- ============================================================
      FOOTER
 ============================================================ -->
 
@@ -450,7 +417,7 @@
                 </div>
             </a>
             <p class="text-xs text-leather-300 leading-relaxed font-light mb-4">
-                Timeless & Genuine luxury handcrafted leather bags designed for enduring elegance.
+                Timeless &amp; Genuine luxury handcrafted leather bags designed for enduring elegance.
             </p>
         </div>
 
@@ -459,7 +426,6 @@
             <ul class="space-y-2 text-xs">
                 <li><a href="#featured" class="hover:text-amber-gold">Shop All Collection</a></li>
                 <li><a href="#about" class="hover:text-amber-gold">Our Artisanship</a></li>
-                <li><a href="#vip" class="hover:text-amber-gold">Join The VIP List</a></li>
             </ul>
         </div>
 
@@ -485,50 +451,65 @@
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-6 sm:pt-8 border-t border-leather-800 text-center text-[10px] sm:text-xs text-leather-400">
-        <p>&copy; 2026 TegoKgatso Leather Bags. Timeless & Genuine. All Rights Reserved.</p>
+        <p>&copy; 2026 TegoKgatso Leather Bags. Timeless &amp; Genuine. All Rights Reserved.</p>
     </div>
 
 </footer>
 
 
 <!-- ============================================================
-     PRODUCT IMAGE POPUP
+     PRODUCT POPUP WITH COLOUR SELECTOR & ADD TO BAG
 ============================================================ -->
 
-<div id="product-modal" class="fixed inset-0 z-[70] invisible opacity-0 pointer-events-none transition-all duration-300">
+<div id="product-modal" class="fixed inset-0 z-[70] invisible opacity-0 pointer-events-none transition-all duration-300 overflow-y-auto">
 
-    <div onclick="closeProductModal()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div onclick="closeProductModal()" class="fixed inset-0 bg-black/70 backdrop-blur-sm"></div>
 
-    <div class="absolute inset-0 flex items-center justify-center p-4 sm:p-6 pointer-events-none">
+    <div class="min-h-full flex items-center justify-center p-3 sm:p-5 pointer-events-none relative z-10">
 
         <div id="product-modal-content"
              class="relative bg-white w-full max-w-lg rounded-xl shadow-2xl overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-300 modal-scroll">
 
             <button onclick="closeProductModal()"
-                    class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-leather-900 text-white flex items-center justify-center hover:bg-amber-gold hover:text-leather-900 transition"
+                    class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-leather-900 text-white flex items-center justify-center hover:bg-amber-gold hover:text-leather-900 transition"
                     aria-label="Close product preview">
-                <i class="fa-solid fa-xmark text-lg"></i>
+                <i class="fa-solid fa-xmark text-base"></i>
             </button>
 
             <div class="bg-leather-100 flex items-center justify-center">
-                <img id="product-modal-image" src="" alt="" class="w-full max-h-[65vh] object-contain p-3">
+                <img id="product-modal-image" src="" alt="" class="w-full max-h-[28vh] sm:max-h-[34vh] object-contain p-2">
             </div>
 
-            <div class="p-5 sm:p-6">
+            <div class="p-4 sm:p-5">
 
                 <span id="product-modal-category" class="text-[10px] text-leather-500 uppercase tracking-widest font-semibold"></span>
 
-                <h3 id="product-modal-title" class="font-serif text-xl sm:text-2xl font-bold text-leather-900 mt-1 mb-2"></h3>
+                <h3 id="product-modal-title" class="font-serif text-lg sm:text-xl font-bold text-leather-900 mt-0.5 mb-0.5"></h3>
 
-                <p id="product-modal-price" class="hidden font-serif text-lg font-bold text-leather-700 mb-2"></p>
+                <p id="product-modal-price" class="font-serif text-lg font-bold text-leather-700 mb-1"></p>
 
-                <p id="product-modal-description" class="text-sm text-leather-700 leading-relaxed mb-5"></p>
+                <p id="product-modal-description" class="text-xs text-leather-700 leading-relaxed mb-3"></p>
+
+                <div class="mb-3.5">
+                    <label id="product-modal-color-label"
+                           for="product-modal-color-select"
+                           class="block text-[11px] uppercase tracking-wider font-semibold text-leather-600 mb-1">
+                        Select Colour
+                    </label>
+                    <div class="relative mb-2">
+                        <select id="product-modal-color-select"
+                                class="w-full appearance-none bg-leather-50 border border-leather-300 focus:border-leather-900 focus:outline-none rounded-sm px-3.5 py-2 pr-10 text-xs sm:text-sm font-medium text-leather-900 cursor-pointer">
+                        </select>
+                        <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-leather-700"></i>
+                    </div>
+                    <div id="product-modal-thumbs" class="flex items-center gap-2 flex-wrap"></div>
+                </div>
 
                 <button id="product-modal-cart-button"
                         type="button"
-                        class="w-full bg-leather-900 hover:bg-amber-gold hover:text-leather-900 text-white px-4 py-3 rounded-sm text-xs font-semibold uppercase tracking-wider transition">
-                    <i class="fa-solid fa-bag-shopping mr-2"></i>
-                    Add To Cart
+                        class="w-full bg-leather-900 hover:bg-amber-gold hover:text-leather-900 text-white px-4 py-3 rounded-sm text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Add To Bag</span>
                 </button>
 
             </div>
@@ -563,14 +544,14 @@
         <div class="p-4 sm:p-6 bg-leather-50 border-t border-leather-200">
 
             <div id="cart-total-row" class="hidden flex justify-between items-center mb-3 text-sm">
-                <span class="text-leather-500 uppercase text-xs tracking-wider font-semibold">Priced items total</span>
-                <strong id="cart-total" class="font-serif text-leather-900"></strong>
+                <span class="text-leather-500 uppercase text-xs tracking-wider font-semibold">Total</span>
+                <strong id="cart-total" class="font-serif text-lg text-leather-900"></strong>
             </div>
 
             <button onclick="beginCheckout()"
                     class="w-full bg-amber-gold hover:bg-yellow-500 text-leather-900 font-bold py-3.5 rounded-sm text-xs uppercase tracking-widest transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-lock"></i>
-                <span>Secure Checkout</span>
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Order via WhatsApp</span>
             </button>
 
         </div>
@@ -626,11 +607,8 @@
 
             </div>
 
-
             <!-- SIGN IN -->
-
             <form id="signin-form" class="space-y-3">
-
                 <div class="text-center mb-4">
                     <div class="w-14 h-14 mx-auto rounded-full bg-leather-100 flex items-center justify-center mb-3">
                         <i class="fa-solid fa-user text-xl text-leather-700"></i>
@@ -662,14 +640,10 @@
                         class="w-full bg-amber-gold text-leather-900 py-3 rounded-lg font-bold text-xs uppercase tracking-wider">
                     Sign In
                 </button>
-
             </form>
 
-
             <!-- PASSWORD RESET -->
-
             <form id="reset-form" class="hidden space-y-3">
-
                 <div class="text-center mb-4">
                     <div class="w-14 h-14 mx-auto rounded-full bg-leather-100 flex items-center justify-center mb-3">
                         <i class="fa-solid fa-key text-xl text-leather-700"></i>
@@ -692,14 +666,10 @@
                         class="w-full border border-leather-200 py-3 rounded-lg text-xs font-bold uppercase">
                     Back To Sign In
                 </button>
-
             </form>
 
-
             <!-- SIGN UP -->
-
             <form id="signup-form" class="hidden space-y-3">
-
                 <div class="text-center mb-4">
                     <div class="w-14 h-14 mx-auto rounded-full bg-leather-100 flex items-center justify-center mb-3">
                         <i class="fa-solid fa-user-plus text-xl text-leather-700"></i>
@@ -747,92 +717,8 @@
                         class="w-full bg-amber-gold text-leather-900 py-3 rounded-lg font-bold text-xs uppercase tracking-wider">
                     Create Account
                 </button>
-
             </form>
 
-
-            <!-- LOGGED IN CUSTOMER -->
-
-            <div id="account-logged-in" class="hidden space-y-4">
-
-                <div class="profile-card border border-leather-200 rounded-xl p-5">
-
-                    <div class="text-center">
-                        <div class="w-16 h-16 mx-auto rounded-full bg-leather-900 text-amber-gold flex items-center justify-center text-2xl mb-3">
-                            <i class="fa-solid fa-user"></i>
-                        </div>
-                        <h4 id="account-name" class="font-serif font-bold text-lg"></h4>
-                        <p id="account-email" class="text-xs text-leather-500"></p>
-                    </div>
-
-                    <div id="verification-box" class="mt-5 p-4 rounded-lg bg-amber-50 border border-amber-200">
-
-                        <div class="flex gap-3">
-                            <i id="verification-icon" class="fa-solid fa-envelope text-amber-700 mt-1"></i>
-                            <div class="flex-grow">
-                                <p id="verification-title" class="font-bold text-xs text-leather-900">Verify your email</p>
-                                <p id="verification-text" class="text-[11px] text-leather-700 mt-1">
-                                    We have sent a verification email to your email address.
-                                    You can continue shopping while waiting.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div id="verification-actions" class="grid grid-cols-2 gap-2 mt-3">
-                            <button onclick="resendVerificationEmail()"
-                                    class="bg-leather-900 text-white py-2 rounded text-[10px] uppercase font-bold">
-                                Resend
-                            </button>
-                            <button onclick="checkEmailVerification(true)"
-                                    class="border border-leather-300 text-leather-800 py-2 rounded text-[10px] uppercase font-bold">
-                                Check Now
-                            </button>
-                        </div>
-
-                    </div>
-
-                    <div class="mt-5">
-
-                        <h5 class="font-serif font-bold text-sm mb-3">My Profile</h5>
-
-                        <div class="space-y-2 text-xs">
-                            <div class="flex justify-between border-b border-leather-200 pb-2">
-                                <span class="text-leather-500">First Name</span>
-                                <strong id="profile-first"></strong>
-                            </div>
-                            <div class="flex justify-between border-b border-leather-200 pb-2">
-                                <span class="text-leather-500">Surname</span>
-                                <strong id="profile-surname"></strong>
-                            </div>
-                            <div class="flex justify-between border-b border-leather-200 pb-2">
-                                <span class="text-leather-500">Phone</span>
-                                <strong id="profile-phone"></strong>
-                            </div>
-                            <div class="flex justify-between border-b border-leather-200 pb-2">
-                                <span class="text-leather-500">Location</span>
-                                <strong id="profile-location"></strong>
-                            </div>
-                            <div class="flex justify-between border-b border-leather-200 pb-2">
-                                <span class="text-leather-500">City</span>
-                                <strong id="profile-city"></strong>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-leather-500">Province</span>
-                                <strong id="profile-province"></strong>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <button onclick="signOutCustomer()"
-                        class="w-full border border-red-200 text-red-700 py-3 rounded-lg text-xs font-bold uppercase">
-                    Sign Out
-                </button>
-
-            </div>
-
         </div>
 
     </div>
@@ -841,1810 +727,552 @@
 
 
 <!-- ============================================================
-     CHECKOUT MODAL
+     CATALOG & COLOUR VARIANT LOGIC
 ============================================================ -->
 
-<div id="checkout-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
-
-    <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-
-    <div class="relative z-10 bg-white w-full max-w-2xl rounded-xl shadow-2xl modal-scroll">
-
-        <div class="bg-leather-900 text-white p-6 flex justify-between items-center">
-            <div>
-                <h3 class="font-serif text-lg font-bold text-amber-gold">Complete Your Order</h3>
-                <p class="text-xs text-leather-300">Choose how you would like to receive your parcel</p>
-            </div>
-            <button onclick="closeCheckoutModal()">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
-        </div>
-
-        <form id="checkout-form" class="p-6 space-y-5">
-
-            <div class="bg-leather-50 border border-leather-200 rounded-lg p-4">
-                <p class="text-[10px] uppercase tracking-wider text-leather-500 font-bold mb-2">Customer</p>
-                <div id="checkout-customer" class="text-sm font-semibold"></div>
-                <div id="checkout-customer-contact" class="text-xs text-leather-500 mt-1"></div>
-            </div>
-
-            <div>
-
-                <label class="block text-xs uppercase tracking-wider font-bold text-leather-700 mb-2">Receiving Method</label>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-
-                    <label class="border border-leather-200 rounded-lg p-4 cursor-pointer hover:border-amber-gold">
-                        <input type="radio" name="deliveryMethod" value="Courier Delivery" checked onchange="toggleDeliveryFields()">
-                        <i class="fa-solid fa-truck text-amber-gold ml-1"></i>
-                        <span class="font-semibold text-xs">Courier Delivery</span>
-                        <p class="text-[10px] text-leather-500 mt-1">Delivered to your address</p>
-                    </label>
-
-                    <label class="border border-leather-200 rounded-lg p-4 cursor-pointer hover:border-amber-gold">
-                        <input type="radio" name="deliveryMethod" value="Collection" onchange="toggleDeliveryFields()">
-                        <i class="fa-solid fa-store text-amber-gold ml-1"></i>
-                        <span class="font-semibold text-xs">Collection</span>
-                        <p class="text-[10px] text-leather-500 mt-1">Collect in person</p>
-                    </label>
-
-                    <label class="border border-leather-200 rounded-lg p-4 cursor-pointer hover:border-amber-gold">
-                        <input type="radio" name="deliveryMethod" value="Other / Arrange" onchange="toggleDeliveryFields()">
-                        <i class="fa-solid fa-comments text-amber-gold ml-1"></i>
-                        <span class="font-semibold text-xs">Other</span>
-                        <p class="text-[10px] text-leather-500 mt-1">Arrange with TegoKgatso</p>
-                    </label>
-
-                </div>
-
-            </div>
-
-            <div id="delivery-fields" class="space-y-3">
-
-                <p class="text-xs font-bold uppercase tracking-wider text-leather-700">Delivery Address</p>
-
-                <input id="address-line1" required placeholder="Street address / house number"
-                       class="w-full border border-leather-200 rounded-lg px-4 py-3 text-sm">
-
-                <input id="address-suburb" required placeholder="Suburb"
-                       class="w-full border border-leather-200 rounded-lg px-4 py-3 text-sm">
-
-                <div class="grid grid-cols-2 gap-3">
-                    <input id="address-city" required placeholder="City / Town"
-                           class="border border-leather-200 rounded-lg px-4 py-3 text-sm">
-                    <input id="address-postal" required placeholder="Postal code"
-                           class="border border-leather-200 rounded-lg px-4 py-3 text-sm">
-                </div>
-
-                <input id="address-province" required placeholder="Province"
-                       class="w-full border border-leather-200 rounded-lg px-4 py-3 text-sm">
-
-            </div>
-
-            <div>
-                <label class="block text-xs uppercase tracking-wider font-bold text-leather-700 mb-2">Order Notes (optional)</label>
-                <textarea id="order-notes" rows="3" placeholder="Anything we should know?"
-                          class="w-full border border-leather-200 rounded-lg px-4 py-3 text-sm"></textarea>
-            </div>
-
-            <div class="bg-leather-900 text-white rounded-lg p-5">
-                <div id="checkout-summary" class="space-y-2 text-xs"></div>
-            </div>
-
-            <div class="bg-amber-50 border border-amber-200 p-3 rounded-lg text-xs text-leather-700">
-                <i class="fa-solid fa-circle-info text-amber-gold mr-1"></i>
-                Your order will be securely recorded.
-                Payment status starts as <strong>Awaiting Payment</strong>.
-                TegoKgatso will contact you with payment instructions.
-            </div>
-
-            <div id="checkout-error" class="hidden text-xs text-red-700 bg-red-50 p-3 rounded"></div>
-
-            <button id="place-order-btn" type="submit"
-                    class="w-full bg-amber-gold hover:bg-yellow-500 text-leather-900 py-3.5 rounded-lg font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2">
-                <i class="fa-brands fa-whatsapp text-lg"></i>
-                <span>Place Order via WhatsApp</span>
-            </button>
-
-        </form>
-
-    </div>
-
-</div>
-
-
-<!-- ============================================================
-     ORDER SUCCESS
-============================================================ -->
-
-<div id="success-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
-
-    <div class="absolute inset-0 bg-black/70"></div>
-
-    <div class="relative bg-white w-full max-w-md rounded-xl shadow-2xl p-8 text-center">
-
-        <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center text-2xl mb-4">
-            <i class="fa-solid fa-check"></i>
-        </div>
-
-        <h3 class="font-serif text-xl font-bold text-leather-900">Order Received</h3>
-
-        <p class="text-sm text-leather-600 mt-2">
-            Thank you. Your order has been successfully received by TegoKgatso Leather Bags.
-        </p>
-
-        <p class="text-xs text-leather-500 mt-4">Order reference</p>
-
-        <p id="success-order-id" class="font-mono font-bold text-leather-900 mt-1"></p>
-
-        <p class="text-xs text-leather-500 mt-4">Your order details have been saved to the database.</p>
-
-        <button id="success-whatsapp-btn" type="button"
-                class="mt-5 w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg text-xs font-bold uppercase flex items-center justify-center gap-2">
-            <i class="fa-brands fa-whatsapp text-base"></i>
-            Send Order On WhatsApp
-        </button>
-
-        <button onclick="closeSuccessModal()"
-                class="mt-3 w-full bg-leather-900 text-white py-3 rounded-lg text-xs font-bold uppercase">
-            Continue Shopping
-        </button>
-
-    </div>
-
-</div>
-
-
-<!-- ============================================================
-     TOAST
-============================================================ -->
-
-<div id="toast" class="fixed bottom-5 right-5 z-[100] hidden">
-    <div id="toast-inner" class="bg-leather-900 text-white px-5 py-4 rounded-lg shadow-2xl max-w-sm">
-        <div class="flex gap-3">
-            <i id="toast-icon" class="fa-solid fa-check text-amber-gold mt-1"></i>
-            <div>
-                <p id="toast-title" class="font-bold text-sm"></p>
-                <p id="toast-message" class="text-xs text-leather-200 mt-1"></p>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- ============================================================
-     FIREBASE + JAVASCRIPT
-============================================================ -->
-
-<script type="module">
-
-/* Firebase is loaded AFTER the collection is shown (see the bottom of
-   this script). If Firebase is slow or blocked, the bags still appear. */
-let initializeApp, getAuth, createUserWithEmailAndPassword,
-    signInWithEmailAndPassword, onAuthStateChanged, signOut,
-    updateProfile, sendEmailVerification, sendPasswordResetEmail, reload;
-let getFirestore, doc, setDoc, getDoc, addDoc, collection, serverTimestamp;
-
-let app = null;
-let auth = null;
-let db = null;
-
-/* Shows a message and returns false if Firebase has not loaded yet */
-function firebaseReady() {
-    if (auth && db) return true;
-    showToast(
-        "Still Connecting",
-        "We are still connecting to our secure server. Please check your internet connection and try again in a moment.",
-        false
-    );
-    return false;
-}
-
-
-/* ============================================================
-   FIREBASE CONFIGURATION
-============================================================ */
-
-const firebaseConfig = {
-    apiKey: "AIzaSyA3yTdx__mL8JxJZqETU7C-R2pK5mKDBKU",
-    authDomain: "tegokgatso-leather-bags.firebaseapp.com",
-    projectId: "tegokgatso-leather-bags",
-    storageBucket: "tegokgatso-leather-bags.firebasestorage.app",
-    messagingSenderId: "715889522973",
-    appId: "1:715889522973:web:f49ae557ae469ff58449f4",
-    measurementId: "G-4PPZNHMRR4"
-};
-
-
-
-/* ============================================================
-   STATE
-============================================================ */
-
-let currentUser = null;
-let currentProfile = null;
-
-let cart = [];
-try {
-    cart = JSON.parse(localStorage.getItem("tegokgatso_cart") || "[]");
-    if (!Array.isArray(cart)) cart = [];
-} catch (_) {
-    cart = [];
-}
-
-
-/* ============================================================
-   PRODUCTS
-
-   Each product is:
-   [ name, price, image, category, subtitle, description, badge ]
-
-   price  -> a NUMBER in Rand (e.g. 5000) or null if not priced yet
-   badge  -> text such as "New Arrival", or "" for no badge
-
-   SAME BAG, DIFFERENT COLOUR:
-   Give the bags EXACTLY the same name. They are then shown as one
-   card: the photos sit next to each other and the name and price
-   are shown once underneath. All colours share the first price set.
-   The colour shown under each photo is the first part of the
-   subtitle (before the "•"), e.g. "Dark Brown • Full Grain".
-============================================================ */
-
-const rawProducts = [
-
-    [
-        "Zuri Duffel",
-        5000,
-        "WhatsApp Image 2026-10-01 at 13.11.32.jpeg",
-        "duffel",
-        "Cognac Brown • Distressed Finish",
-        "Spacious travel duffel with a twin-buckle front pocket, zipped side compartments, brass hardware, rolled carry handles and a padded detachable shoulder strap.",
-        ""
-    ],
-
-    [
-        "Kwame Duffel",
-        4000,
-        "WhatsApp Image 2026-10-01 at 13.11.32_().jpeg",
-        "duffel",
-        "Saddle Tan • Smooth Barrel",
-        "Clean barrel-shaped weekender with a strap-secured top flap, full-length brass zipper, sturdy top handles and a padded detachable shoulder strap.",
-        ""
-    ],
-
-    [
-        "Amari Classic Backpack",
-          1600,
-        "WhatsApp Image 2026-09-17 at 19.22.56.jpeg",
-        "backpack",
-        "Honey Tan • Genuine Leather",
-        "Clean, structured leather backpack with a central brass buckle closure and zipped utility compartments.",
-        ""
-    ],
-
-    [
-        "Classic Director Briefcase",
-        1800,
-        "WhatsApp Image 2026-09-17 at 19.28.31.jpeg",
-        "briefcase",
-        "Vintage Brown • Double Pocket",
-        "Designed for laptops and legal files, featuring twin brass-buckled front utility pouches and robust top handles.",
-        ""
-    ],
-
-    [
-        "Executive Dual-Zipper Briefcase",
-        2000,
-        "WhatsApp Image 2026-09-17 at 19.22.56 (1).jpeg",
-        "briefcase",
-        "Amber Tan • Full Grain",
-        "Handcrafted premium genuine leather briefcase featuring dual top zippers, smooth finish, and brass hardware.",
-        ""
-    ],
-
-    [
-        "Executive Dual-Zipper Briefcase",
-        2000,
-        "WhatsApp Image 2026-10-10 at 13.47.31.jpeg",
-        "briefcase",
-        "Dark Brown • Full Grain",
-        "Handcrafted premium genuine leather briefcase featuring dual top zippers, smooth finish, and brass hardware.",
-        ""
-    ],
-
-    [
-        "Thati Buckle Tote",
-        2000,
-        "WhatsApp Image 2026-10-10 at 13.54.20.jpeg",
-        "briefcase",
-        "Cognac Tan • Textured Leather",
-        "Structured shoulder tote with long twin handles secured by brass buckles, roomy open interior and a clean stitched finish.",
-        ""
-    ],
-
-    [
-        "Amari Classic Backpack",
-        1600,
-        "WhatsApp Image 2026-09-17 at 19.22.56 (2).jpeg",
-        "backpack",
-        "Honey Tan • Genuine Leather",
-        "Clean, structured leather backpack with a central brass buckle closure and zipped utility compartments.",
-        ""
-    ],
-
-    [
-        "Nalla Dual-Buckle Backpack",
-        2000,
-        "WhatsApp Image 2026-09-09 at 16.46.50 (1).jpeg",
-        "backpack",
-        "Cognac Tan • Full Grain",
-        "Featuring reinforced front flap buckles, zipped utility compartment, and heavy-duty brass hardware.",
-        "Bestseller"
-    ],
-
-    [
-        "Nalla Dual-Buckle Backpack",
-        2000,
-        "WhatsApp Image 2026-09-09 at 16.46.50.jpeg",
-        "backpack",
-        "Dark Espresso • Distressed",
-        "Deep brown rich textured leather built with quick-access dual zipped front compartments and padded straps.",
-        ""
-    ],
-
-    [
-        "kwandza Urban Backpack",
-        2200,
-        "WhatsApp Image 2026-09-09 at 16.46.51 (1).jpeg",
-        "backpack",
-        "Honey Tan • Smooth Finish",
-        "Sleek, modern silhouette featuring concealed vertical zipped side pockets and ultra-smooth finishing.",
-        ""
-    ],
-
-    [
-        "Classic Director Briefcase",
-        1800,
-        "WhatsApp Image 2026-09-09 at 16.46.51.jpeg",
-        "briefcase",
-        "Vintage Brown • Double Pocket",
-        "Designed for laptops and legal files, featuring twin brass-buckled front utility pouches and robust top handles.",
-        "Executive Pick"
-    ],
-
-    [
-        "kwandza Urban Backpack",
-        2200,
-        "WhatsApp Image 2026-09-09 at 16.46.52 (1).jpeg",
-        "backpack",
-        "Mocha Brown • Structured",
-        "Clean curved silhouette crafted with high-grade brass hardware and padded laptop sleeve.",
-        ""
-    ],
-
-    [
-        "Lesedi Zip Backpack",
-        2000,
-        "WhatsApp Image 2026-09-09 at 16.46.530001.jpeg",
-        "backpack",
-        "Curved Zip • Honey Tan",
-        "Structured full-grain leather backpack with a zipped front pocket, slip pocket, side pockets and brass hardware.",
-        ""
-    ],
-
-    [
-        "Lesedi Zip Backpack",
-        2000,
-        "WhatsApp Image 2026-09-09 at 16.46.520001.jpeg",
-        "backpack",
-        "Vertical Zip • Saddle Tan",
-        "Structured full-grain leather backpack with a zipped front pocket, slip pocket, side pockets and brass hardware.",
-        ""
-    ],
-
-    [
-        "Atlega Flap Backpack",
-        2000,
-        "WhatsApp Image 2026-09-09 at 16.46.52 (2).jpeg",
-        "backpack",
-        "Chestnut Amber • Heavy Duty",
-        "Spacious interior layout with top zipper flap and dual front straps secured by authentic brass buckles.",
-        ""
-    ],
-
-    [
-        "Tshemollo Single-Buckle Satchel",
-        1900,
-        "WhatsApp Image 2026-09-09 at 16.46.52 (3).jpeg",
-        "backpack",
-        "Caramel Tan • Single Buckle",
-        "Elegant top-handle design with a center flap closure and quick-access back storage pocket.",
-        ""
-    ],
-
-    [
-        "Mali Messenger",
-        2000,
-        "WhatsApp Image 2026-09-09 at 16.46.53 (1).jpeg",
-        "briefcase",
-        "Mahogany Brown • Messenger",
-        "Professional horizontal laptop bag featuring dual buckle closure, leather carry handles, and shoulder strap.",
-        ""
-    ],
-
-    [
-        "Hlelo Backpack",
-        2000,
-        "WhatsApp Image 2026-09-09 at 16.46.53 (2).jpeg",
-        "backpack",
-        "Warm Tan • Zipper Shield",
-        "Ultra-slim laptop backpack built with smooth double zippers and padded leather top grab handle.",
-        ""
-    ],
-
-    
-    [
-        "Sovereign Satchel Briefcase",
-        1600,
-        "WhatsApp Image 2026-09-14 at 13.06.05 (1).jpeg",
-        "briefcase",
-        "Tan Amber • Brass Hardware",
-        "Spacious interior compartments paired with reinforced brass hardware and top carry handle.",
-        ""
-    ],
-
-    [
-        "Sovereign Satchel Briefcase",
-        1600,
-        "WhatsApp Image 2026-09-14 at 13.06.05 (2).jpeg",
-        "briefcase",
-        "Deep Mocha • Double Strap",
-        "Heavy-duty leather messenger bag crafted with dual strap closures and padded compartment.",
-        ""
-    ],
-
-    [
-        "Artisan Portfolio Briefcase",
-        1800,
-        "WhatsApp Image 2026-09-14 at 13.06.06.jpeg",
-        "briefcase",
-        "Cognac Brown • Modern Cut",
-        "Clean, professional silhouette designed to securely carry laptops, tablets, and essential documents.",
-        ""
-    ],
-
-    [
-        "Artisan Portfolio Briefcase",
-        1800,
-        "WhatsApp Image 2026-09-14 at 13.06.06 (1).jpeg",
-        "briefcase",
-        "Rustic Brown • Reinforced",
-        "Heavy-grain leather satchel engineered with multiple fast-access zip and buckle pockets.",
-        ""
-    ]
-
-];
-
-
-/* ------------------------------------------------------------
-   Group bags with the same name (same bag, different colour)
-   and order the collection: Duffels → Backpacks → Briefcases.
------------------------------------------------------------- */
-
-const CATEGORY_ORDER = ["duffel", "backpack", "briefcase"];
-
-/* productGroups: one entry per bag model = the positions of its colours in `products` */
-const productGroups = [];
-
-const products = (() => {
-
-    const groups = new Map();
-
-    rawProducts.forEach(p => {
-        const key = String(p[0]).trim().toLowerCase();
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push([...p]);
-    });
-
-    const rank = cat => {
-        const i = CATEGORY_ORDER.indexOf(cat);
-        return i === -1 ? CATEGORY_ORDER.length : i;
-    };
-
-    const sorted = [...groups.values()].sort((a, b) => rank(a[0][3]) - rank(b[0][3]));
-
-    const result = [];
-
-    sorted.forEach(group => {
-
-        const name = group[0][0];
-        const priced = group.find(p => typeof p[1] === "number");
-        const price = priced ? priced[1] : null;
-
-        const indexes = [];
-
-        group.forEach(p => {
-            p[0] = name;      // same name for every colour
-            p[1] = price;     // same price for every colour
-            indexes.push(result.length);
-            result.push(p);
-        });
-
-        productGroups.push(indexes);
-    });
-
-    return result;
-
-})();
-
-
-/* ============================================================
-   HELPERS
-============================================================ */
-
-function esc(s) {
-    return String(s ?? "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    }[m]));
-}
-
-/* Formats 5000 as "R5 000,00" (South African style) */
-function formatRand(amount) {
-    if (typeof amount !== "number" || isNaN(amount)) return "";
-    const fixed = amount.toFixed(2);
-    const [whole, cents] = fixed.split(".");
-    return "R" + whole.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + "," + cents;
-}
-
-function cartTotal() {
-    return cart.reduce((sum, item) =>
-        typeof item.price === "number" ? sum + item.price * item.qty : sum, 0);
-}
-
-function cartHasUnpriced() {
-    return cart.some(item => typeof item.price !== "number");
-}
-
-function showToast(title, message, success = true) {
-
-    const toast = document.getElementById("toast");
-
-    document.getElementById("toast-title").innerText = title;
-    document.getElementById("toast-message").innerText = message;
-
-    document.getElementById("toast-icon").className = success
-        ? "fa-solid fa-check text-amber-gold mt-1"
-        : "fa-solid fa-circle-exclamation text-red-400 mt-1";
-
-    toast.classList.remove("hidden");
-
-    clearTimeout(window.toastTimer);
-
-    window.toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-    }, 6000);
-}
-
-
-/* ============================================================
-   WHATSAPP
-============================================================ */
-
-const DEFAULT_WHATSAPP = "27658693811";
-
-window.connectToWhatsApp = () => {
-    const message = "Hello TegoKgatso Leather Bags, I would like to make an enquiry.";
-    const waUrl = `https://wa.me/${DEFAULT_WHATSAPP}?text=${encodeURIComponent(message)}`;
-    window.open(waUrl, "_blank");
-};
-
-
-/* ============================================================
-   PRODUCT FILTER
-============================================================ */
-
-window.filterProducts = (category, clickedButton) => {
-
-    document.querySelectorAll(".product-card").forEach(card => {
-        card.style.display =
-            category === "all" || card.dataset.category === category ? "flex" : "none";
-    });
-
-    document.querySelectorAll(".filter-btn").forEach(button => {
-        button.classList.remove("bg-leather-900", "text-leather-50");
-        button.classList.add("bg-white", "text-leather-800");
-    });
-
-    if (clickedButton) {
-        clickedButton.classList.remove("bg-white", "text-leather-800");
-        clickedButton.classList.add("bg-leather-900", "text-leather-50");
+<script>
+    const WHATSAPP_NUMBER = "27000000000";
+
+    const products = [
+        {
+            id: "kwanza-urban-backpack",
+            name: "Kwanza urban backpack",
+            category: "backpack",
+            categoryLabel: "Backpacks",
+            price: 2500,
+            description: "Handcrafted genuine leather urban backpack with clean modern lines and durable hardware.",
+            colors: [
+                { label: "Kwanza urban backpack.jpeg", image: "Kwanza urban backpack.jpeg" },
+                { label: "Kwanza urban backpack 2.jpeg", image: "Kwanza urban backpack 2.jpeg" }
+            ]
+        },
+        {
+            id: "nalla-dual-bucle-backpack",
+            name: "Nalla dual bucle backpack",
+            category: "backpack",
+            categoryLabel: "Backpacks",
+            price: 2000,
+            description: "Genuine leather backpack featuring twin vertical buckle straps and a structured front zip pocket.",
+            colors: [
+                { label: "Nalla dual bucle backpack.jpeg", image: "Nalla dual bucle backpack.jpeg" },
+                { label: "Nalla dual bucle backpack 2.jpeg", image: "Nalla dual bucle backpack 2.jpeg" },
+                { label: "Nalla dual bucle backpack 3.jpeg", image: "Nalla dual bucle backpack 3.jpeg" }
+            ]
+        },
+        {
+            id: "amari-clasic-backpack",
+            name: "Amari clasic backpack",
+            category: "backpack",
+            categoryLabel: "Backpacks",
+            price: 1800,
+            description: "Classic full-grain leather backpack with clean stitching and practical storage compartments.",
+            colors: [
+                { label: "Amari clasic backpack.jpeg", image: "Amari clasic backpack.jpeg" },
+                { label: "Amari clasic backpack 2.jpeg", image: "Amari clasic backpack 2.jpeg" }
+            ]
+        },
+        {
+            id: "tshemollo-double-pocket-backpack",
+            name: "TSHEMOLLO Double-Pocket backpack",
+            category: "backpack",
+            categoryLabel: "Backpacks",
+            price: 1800,
+            description: "Structured genuine leather backpack with dual front pockets for organized everyday carry.",
+            colors: [
+                { label: "TSHEMOLLO Double-Pocket backpack.jpeg", image: "TSHEMOLLO Double-Pocket backpack.jpeg" },
+                { label: "TSHEMOLLO Double-Pocket backpack  2.jpeg", image: "TSHEMOLLO Double-Pocket backpack  2.jpeg" }
+            ]
+        },
+        {
+            id: "simosihle-clasic-backpack",
+            name: "Simosihle clasic backpack",
+            category: "backpack",
+            categoryLabel: "Backpacks",
+            price: 1800,
+            description: "Classic genuine leather backpack with front zip pocket, buckle strap accents, and structured profile.",
+            colors: [
+                { label: "Simosihle clasic backpack.jpeg", image: "Simosihle clasic backpack.jpeg" },
+                { label: "Simosihle clasic backpack 2.jpeg", image: "Simosihle clasic backpack 2.jpeg" },
+                { label: "Simosihle clasic backpack 3.jpg", image: "Simosihle clasic backpack 3.jpg" }
+            ]
+        },
+        {
+            id: "atlega-flap-back-pack",
+            name: "ATLEGA FLAP BACK PACK",
+            category: "backpack",
+            categoryLabel: "Backpacks",
+            price: 2500,
+            description: "Structured full-grain leather flap backpack built for everyday durability and refined style.",
+            colors: [
+                { label: "ATLEGA FLAP BACK PACK.jpeg", image: "ATLEGA FLAP BACK PACK.jpeg" },
+                { label: "ATLEGA FLAP BACK PACK 2.jpeg", image: "ATLEGA FLAP BACK PACK 2.jpeg" }
+            ]
+        },
+        {
+            id: "hlelo-structured-leather-backpack",
+            name: "HLELO Structured leather backpack",
+            category: "backpack",
+            categoryLabel: "Backpacks",
+            price: 2200,
+            description: "Structured full-grain leather backpack (also styled as NKANYEZI Classic Top-Handle Backpack at R2 500) with clean panel geometry, zip pockets, and durable hardware.",
+            colors: [
+                { label: "NKANYEZI Classic Top-Handle Backpack 2.jpeg", image: "NKANYEZI Classic Top-Handle Backpack 2.jpeg" },
+                { label: "NKANYEZI Classic Top-Handle Backpack.jpeg", image: "NKANYEZI Classic Top-Handle Backpack.jpeg" }
+            ]
+        },
+        {
+            id: "kunye-signature-zip-backpack",
+            name: "Kunye Signature Zip Backpack",
+            category: "backpack",
+            categoryLabel: "Backpacks",
+            price: 1900,
+            description: "Handcrafted genuine leather zip backpack featuring vertical and horizontal front zip pockets, top handle, and brass hardware.",
+            colors: [
+                { label: "Kunye Signature Zip Backpack.jpeg", image: "Kunye Signature Zip Backpack.jpeg" },
+                { label: "Kunye Signature Zip Backpack 2.jpeg", image: "Kunye Signature Zip Backpack 2.jpeg" }
+            ]
+        },
+        {
+            id: "mphatsi-vintage-explorer-laptop-bag",
+            name: "MPHATSI Vintage Explorer laptop bag",
+            category: "briefcase",
+            categoryLabel: "Briefcases & Satchels",
+            price: 2000,
+            description: "Handcrafted genuine leather laptop bag with rolled top handles, twin front buckle straps, and structured business profile.",
+            colors: [
+                { label: "MPHATSI Vintage Explorer laptop bag.jpeg", image: "MPHATSI Vintage Explorer laptop bag.jpeg" },
+                { label: "MPHATSI Vintage Explorer laptop bag  2.jpeg", image: "MPHATSI Vintage Explorer laptop bag  2.jpeg" }
+            ]
+        },
+        {
+            id: "mondli-dual-zip-laptop-bag",
+            name: "Mondli Dual-Zip laptop bag",
+            category: "briefcase",
+            categoryLabel: "Briefcases & Satchels",
+            price: 2000,
+            description: "Handcrafted genuine leather dual-zip laptop bag with structured top handles, front zip compartments, and brass hardware.",
+            colors: [
+                { label: "Mondli Dual-Zip laptop bag 2.jpeg", image: "Mondli Dual-Zip laptop bag 2.jpeg" },
+                { label: "Mondli Dual-Zip laptop bag.jpeg", image: "Mondli Dual-Zip laptop bag.jpeg" }
+            ]
+        },
+        {
+            id: "ayize",
+            name: "Ayize",
+            category: "briefcase",
+            categoryLabel: "Briefcases & Satchels",
+            price: 1800,
+            description: "Structured genuine leather executive briefcase and laptop bag with rolled top handles, front zip slip pocket, and contrast stitching.",
+            colors: [
+                { label: "Ayize 3.jpeg", image: "Ayize 3.jpeg" },
+                { label: "Ayize.jpeg", image: "Ayize.jpeg" },
+                { label: "Ayize 2.jpeg", image: "Ayize 2.jpeg" }
+            ]
+        },
+        {
+            id: "lethokuhle-dual-zip-laptop-bag",
+            name: "LETHOKUHLE Dual-Zip laptop bag",
+            category: "briefcase",
+            categoryLabel: "Briefcases & Satchels",
+            price: 2000,
+            description: "Handcrafted genuine leather dual-zip laptop bag with top handles, organized front zip compartments, and brass hardware.",
+            colors: [
+                { label: "LETHOKUHLE Dual-Zip laptop bag.jpeg", image: "LETHOKUHLE Dual-Zip laptop bag.jpeg" },
+                { label: "LETHOKUHLE Dual-Zip laptop bag 2.jpeg", image: "LETHOKUHLE Dual-Zip laptop bag 2.jpeg" },
+                { label: "LETHOKUHLE Dual-Zip laptop bag 3.jpeg", image: "LETHOKUHLE Dual-Zip laptop bag 3.jpeg" }
+            ]
+        },
+        {
+            id: "thati-tote-bag",
+            name: "Thati tote bag",
+            category: "tote",
+            categoryLabel: "Totes & Handbags",
+            price: 2000,
+            description: "Structured genuine leather tote bag with twin shoulder straps, vertical buckle strap detailing, and clean architectural lines.",
+            colors: [
+                { label: "Thati toet bag 2.jpeg", image: "Thati toet bag 2.jpeg" },
+                { label: "Thati toet bag.jpeg", image: "Thati toet bag.jpeg" },
+                { label: "Thati toet bag 3.jpeg", image: "Thati toet bag 3.jpeg" }
+            ]
+        },
+        {
+            id: "mali-heritage-panel-laptop-bag",
+            name: "Mali Heritage Panel laptop bag",
+            category: "briefcase",
+            categoryLabel: "Briefcases & Satchels",
+            price: 1800,
+            description: "Handcrafted genuine leather laptop bag with twin buckled front flap pockets, horizontal zip pocket, rolled top handles, and brass hardware.",
+            colors: [
+                { label: "Mali Heritage Panel laptop bag 2.jpeg", image: "Mali Heritage Panel laptop bag 2.jpeg" },
+                { label: "Mali Heritage Panel laptop bag.jpeg", image: "Mali Heritage Panel laptop bag.jpeg" },
+                { label: "Mali Heritage Panel laptop bag 3.jpeg", image: "Mali Heritage Panel laptop bag 3.jpeg" }
+            ]
+        },
+        {
+            id: "zuri-classic-travel-duffel",
+            name: "ZURI Classic Travel Duffel",
+            category: "duffel",
+            categoryLabel: "Travel Duffels",
+            price: 4000,
+            description: "Spacious handcrafted genuine leather travel duffel with rolled carry handles, detachable shoulder strap, side zip pockets, and brass hardware.",
+            colors: [
+                { label: "ZURI Classic Travel Duffel.jpeg", image: "ZURI Classic Travel Duffel.jpeg" },
+                { label: "ZURI Classic Travel Duffel 2.jpeg", image: "ZURI Classic Travel Duffel 2.jpeg" },
+                { label: "ZURI Classic Travel Duffel 3.jpeg", image: "ZURI Classic Travel Duffel 3.jpeg" }
+            ]
+        }
+    ];
+
+    const selectedColorIndex = {};
+    products.forEach(p => { selectedColorIndex[p.id] = 0; });
+
+    let cart = JSON.parse(localStorage.getItem("tegokgatso_cart") || "[]");
+    let currentFilter = "all";
+    let modalProductId = null;
+    let modalActiveIdx = 0;
+
+    function formatZAR(amount) {
+        return "R" + Number(amount).toLocaleString("en-ZA");
     }
-};
 
+    function formatColorOptionLabel(label, index) {
+        const cleanName = String(label || "").replace(/\.(jpe?g|png|webp)$/i, "").trim();
+        return `Colour ${index + 1} · ${cleanName || label}`;
+    }
 
-/* ============================================================
-   RENDER PRODUCTS
-============================================================ */
+    function selectColor(productId, idx, event) {
+        if (event) event.stopPropagation();
+        selectedColorIndex[productId] = idx;
+        renderProducts(currentFilter);
+    }
 
-/* Colour name = part of the subtitle before the "•" */
-function colourOf(i) {
-    return String(products[i][4] || "").split("•")[0].trim() || "Colour";
-}
+    function renderProducts(filter = "all") {
+        currentFilter = filter;
+        const grid = document.getElementById("product-grid");
+        const filtered = filter === "all"
+            ? products
+            : products.filter(p => p.category === filter);
 
-/* Colour labels for a group; identical names get numbered (Honey Tan 1, Honey Tan 2) */
-function colourLabels(indexes) {
-    const names = indexes.map(colourOf);
-    return names.map((n, k) =>
-        names.filter(x => x === n).length > 1
-            ? `${n} ${names.slice(0, k + 1).filter(x => x === n).length}`
-            : n
-    );
-}
-
-/* Colour of one product, only when its bag comes in more than one colour */
-function variantLabel(i) {
-    const group = productGroups.find(g => g.includes(i));
-    if (!group || group.length < 2 || !hasDistinctColours(group)) return "";
-    return colourLabels(group)[group.indexOf(i)];
-}
-
-/* True when every colour in the card has a different name.
-   If two colours share a name (e.g. both "Honey Tan"), no colour
-   names are shown; the customer picks by tapping the photo. */
-function hasDistinctColours(indexes) {
-    const names = indexes.map(colourOf);
-    return new Set(names).size === names.length;
-}
-
-function priceHtml(price) {
-    const t = formatRand(price);
-    return t
-        ? esc(t)
-        : '<span class="text-xs font-sans font-semibold text-leather-500 uppercase tracking-wider">Price on request</span>';
-}
-
-/* Selected colour per multi-colour card */
-const selectedVariant = {};
-
-window.selectVariant = (g, i) => {
-
-    selectedVariant[g] = i;
-
-    const card = document.querySelector(`[data-group="${g}"]`);
-    if (!card) return;
-
-    card.querySelectorAll("[data-photo]").forEach(el => {
-        const on = Number(el.dataset.photo) === i;
-        el.classList.toggle("ring-2", on);
-        el.classList.toggle("ring-amber-gold", on);
-    });
-
-    card.querySelectorAll("[data-chip]").forEach(el => {
-        const on = Number(el.dataset.chip) === i;
-        el.classList.toggle("bg-leather-900", on);
-        el.classList.toggle("text-white", on);
-        el.classList.toggle("border-leather-900", on);
-        el.classList.toggle("text-leather-800", !on);
-    });
-
-    const chosen = card.querySelector("[data-chosen]");
-    if (chosen) chosen.innerText = variantLabel(i) ? " · " + variantLabel(i) : "";
-};
-
-window.addSelectedToCart = g => {
-    addToCart(selectedVariant[g] ?? productGroups[g][0]);
-};
-
-/* ONE card for a bag that comes in several colours:
-   photos next to each other, ONE name + price underneath. */
-function renderGroupCard(indexes, g) {
-
-    const first = products[indexes[0]];
-    const labels = colourLabels(indexes);
-    const showNames = hasDistinctColours(indexes);
-    const badge = indexes.map(i => products[i][6]).find(Boolean);
-
-    selectedVariant[g] = indexes[0];
-
-    const cols = indexes.length >= 3 ? "grid-cols-3" : "grid-cols-2";
-
-    return `
-        <div class="product-card group bg-white border border-leather-100 rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition duration-500 flex flex-col col-span-2"
-             data-category="${esc(first[3])}"
-             data-group="${g}">
-
-            <div class="relative grid ${cols} gap-1 bg-leather-100 p-1">
-
-                ${indexes.map((i, k) => `
-                    <div class="relative overflow-hidden rounded-sm bg-leather-100 ${k === 0 ? "ring-2 ring-amber-gold" : ""}"
-                         data-photo="${i}"
-                         style="aspect-ratio: 4 / 5;">
-
-                        <img src="${esc(products[i][2])}"
-                             alt="${esc(first[0])} - ${esc(labels[k])}"
-                             loading="lazy"
-                             onclick="selectVariant(${g}, ${i}); openProductModal(${i})"
-                             class="w-full h-full object-contain cursor-pointer transition duration-700 hover:scale-105">
-
-                        ${showNames ? `
-                        <span class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-white/90 text-leather-900 text-[9px] sm:text-[10px] uppercase tracking-widest font-bold px-2 py-1 rounded-full whitespace-nowrap">
-                            ${esc(labels[k])}
-                        </span>` : ""}
-
-                    </div>
-                `).join("")}
-
-                ${badge ? `
-                    <div class="absolute top-3 left-3 bg-amber-gold text-leather-900 font-bold text-[9px] uppercase tracking-widest px-2 py-1 rounded-sm">
-                        ${esc(badge)}
-                    </div>` : ""}
-
-            </div>
-
-            <div class="p-4 sm:p-6 flex flex-col flex-grow">
-
-                <span class="text-[10px] text-leather-500 uppercase tracking-widest font-semibold">
-                    Available in ${indexes.length} colours
-                </span>
-
-                <h3 class="font-serif text-base sm:text-lg font-bold text-leather-900 mt-1 mb-2">
-                    ${esc(first[0])}
-                </h3>
-
-                <p class="text-xs text-leather-700 leading-relaxed mb-3 flex-grow">
-                    ${esc(first[5])}
-                </p>
-
-                <p class="font-serif text-base font-bold text-leather-700 mb-3">
-                    ${priceHtml(first[1])}
-                </p>
-
-                ${showNames ? `
-                <div class="flex flex-wrap items-center gap-2 mb-4">
-                    <span class="text-[10px] text-leather-500 uppercase tracking-widest font-semibold mr-1">Colour:</span>
-                    ${indexes.map((i, k) => `
-                        <button type="button"
-                                data-chip="${i}"
-                                onclick="selectVariant(${g}, ${i})"
-                                class="border px-3 py-1.5 rounded-full text-[10px] uppercase tracking-wider font-semibold transition ${k === 0 ? "bg-leather-900 text-white border-leather-900" : "border-leather-300 text-leather-800"}">
-                            ${esc(labels[k])}
-                        </button>
-                    `).join("")}
-                </div>
-                ` : `
-                <p class="text-[10px] text-leather-500 uppercase tracking-widest font-semibold mb-4">Tap a photo to choose your colour</p>`}
-
-                <div class="pt-3 border-t border-leather-100 mt-auto">
-                    <button onclick="addSelectedToCart(${g})"
-                            class="w-full bg-leather-900 hover:bg-amber-gold hover:text-leather-900 text-white px-4 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider transition text-center">
-                        Add To Cart<span data-chosen>${showNames ? " · " + esc(labels[0]) : ""}</span>
-                    </button>
-                </div>
-
-            </div>
-
-        </div>
-    `;
-}
-
-function renderProducts() {
-
-    const grid = document.getElementById("product-grid");
-
-    grid.innerHTML = productGroups.map((indexes, g) => {
-
-        if (indexes.length > 1) {
-            return renderGroupCard(indexes, g);
+        if (filtered.length === 0) {
+            grid.innerHTML = `
+                <div class="col-span-full text-center py-12 text-leather-600 font-serif text-sm">
+                    No bags in this category yet. Share the next bag photo and price to add it here.
+                </div>`;
+            return;
         }
 
-        const i = indexes[0];
-        const p = products[i];
-        const priceText = formatRand(p[1]);
+        grid.innerHTML = filtered.map(product => {
+            const activeIdx = selectedColorIndex[product.id] || 0;
+            const activeColor = product.colors[activeIdx] || product.colors[0];
 
-        return `
-            <div class="product-card group bg-white border border-leather-100 rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition duration-500 flex flex-col"
-                 data-category="${esc(p[3])}">
-
-                <div class="product-image-container relative">
-
-                    <img src="${esc(p[2])}"
-                         alt="${esc(p[0])}"
-                         loading="lazy"
-                         onclick="openProductModal(${i})"
+            return `
+            <div class="product-card bg-white border border-leather-200 rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="product-image-container relative" onclick="openProductModal('${product.id}', ${activeIdx})">
+                    <img src="${activeColor.image}"
+                         alt="${product.name}"
                          class="product-image">
-
-                    ${p[6] ? `
-                        <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-amber-gold text-leather-900 font-bold text-[8px] sm:text-[9px] uppercase tracking-widest px-2 py-1 rounded-sm">
-                            ${esc(p[6])}
-                        </div>` : ""}
-
                 </div>
 
-                <div class="p-3 sm:p-6 flex flex-col flex-grow">
+                <div class="p-4 sm:p-6 flex flex-col flex-grow justify-between bg-white">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3 flex-wrap">
+                            ${product.colors.map((c, idx) => `
+                                <img src="${c.image}"
+                                     alt="${c.label}"
+                                     title="${c.label}"
+                                     onclick="selectColor('${product.id}', ${idx}, event)"
+                                     class="color-thumb ${idx === activeIdx ? 'ring-2 ring-amber-gold border border-leather-900' : 'border border-leather-200 opacity-75 hover:opacity-100'}">
+                            `).join("")}
+                            <span class="text-[11px] uppercase tracking-wider text-leather-600 font-semibold ml-1">
+                                ${product.colors.length} COLOURS · ${activeColor.label}
+                            </span>
+                        </div>
 
-                    <span class="text-[8px] sm:text-[10px] text-leather-500 uppercase tracking-wider sm:tracking-widest font-semibold leading-tight">
-                        ${esc(p[4])}
-                    </span>
+                        <h3 onclick="openProductModal('${product.id}', ${activeIdx})"
+                            class="font-serif text-base sm:text-xl font-bold text-leather-900 hover:text-leather-700 cursor-pointer leading-snug">
+                            ${product.name}
+                        </h3>
+                        <p class="font-serif text-lg sm:text-2xl font-bold text-leather-700 mt-1.5">
+                            ${formatZAR(product.price)}
+                        </p>
+                    </div>
 
-                    <h3 class="font-serif text-sm sm:text-lg font-bold text-leather-900 mt-1 mb-1 sm:mb-2 leading-snug">
-                        ${esc(p[0])}
-                    </h3>
-
-                    <p class="hidden sm:block text-xs text-leather-700 leading-relaxed mb-4 flex-grow">
-                        ${esc(p[5])}
-                    </p>
-
-                    <p class="font-serif text-sm sm:text-base font-bold text-leather-700 mb-2 sm:mb-3 mt-auto sm:mt-0">
-                        ${priceText ? esc(priceText) : '<span class="text-xs font-sans font-semibold text-leather-500 uppercase tracking-wider">Price on request</span>'}
-                    </p>
-
-                    <div class="flex items-center justify-end pt-2 sm:pt-3 border-t border-leather-100 sm:mt-auto">
-                        <button onclick="addToCart(${i})"
-                                class="w-full bg-leather-900 hover:bg-amber-gold hover:text-leather-900 text-white px-2 sm:px-4 py-2 sm:py-2.5 rounded-sm text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition text-center">
-                            Add To Cart
+                    <div class="mt-4 pt-3 border-t border-leather-100 flex gap-2">
+                        <button onclick="addToCart('${product.id}', ${activeIdx})"
+                                class="flex-1 bg-leather-900 hover:bg-amber-gold hover:text-leather-900 text-white py-2.5 px-3 rounded-sm text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Add to Bag</span>
+                        </button>
+                        <button onclick="openProductModal('${product.id}', ${activeIdx})"
+                                class="border border-leather-300 hover:border-leather-900 text-leather-800 px-3 py-2.5 rounded-sm text-xs transition"
+                                title="Quick View">
+                            <i class="fa-solid fa-eye"></i>
                         </button>
                     </div>
-
                 </div>
-
             </div>
         `;
+        }).join("");
+    }
 
-    }).join("");
-}
-
-
-/* ============================================================
-   PRODUCT MODAL
-============================================================ */
-
-window.openProductModal = i => {
-
-    const p = products[i];
-    if (!p) return;
-
-    const img = document.getElementById("product-modal-image");
-    img.src = p[2];
-    img.alt = p[0];
-
-    document.getElementById("product-modal-title").innerText = p[0];
-    document.getElementById("product-modal-category").innerText = p[4] || "";
-    document.getElementById("product-modal-description").innerText = p[5] || "";
-
-    const priceEl = document.getElementById("product-modal-price");
-    const priceText = formatRand(p[1]);
-    priceEl.innerText = priceText || "Price on request";
-    priceEl.classList.remove("hidden");
-
-    document.getElementById("product-modal-cart-button").onclick = () => {
-        addToCart(i);
-        closeProductModal();
-    };
-
-    const modal = document.getElementById("product-modal");
-    const panel = document.getElementById("product-modal-content");
-
-    modal.classList.remove("invisible", "opacity-0", "pointer-events-none");
-    panel.classList.remove("scale-95");
-    panel.classList.add("scale-100");
-
-    document.body.classList.add("overflow-hidden");
-};
-
-window.closeProductModal = () => {
-
-    const modal = document.getElementById("product-modal");
-    const panel = document.getElementById("product-modal-content");
-
-    modal.classList.add("invisible", "opacity-0", "pointer-events-none");
-    panel.classList.remove("scale-100");
-    panel.classList.add("scale-95");
-
-    document.body.classList.remove("overflow-hidden");
-};
-
-
-/* ============================================================
-   CART
-============================================================ */
-
-window.addToCart = i => {
-
-    const p = products[i];
-    if (!p) return;
-
-    // Match by image, because some products share the same name
-    // but are different bags (different photos).
-    const existing = cart.find(item => item.img === p[2]);
-
-    const colour = variantLabel(i);
-    const title = colour ? `${p[0]} (${colour})` : p[0];
-
-    if (existing) {
-        existing.qty++;
-        existing.price = p[1];
-        existing.title = title;
-    } else {
-        cart.push({
-            title: title,
-            colour: colour || null,
-            img: p[2],
-            price: p[1],
-            qty: 1
+    function filterProducts(category, btn) {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+            b.classList.remove("bg-leather-900", "text-leather-50");
+            b.classList.add("bg-white", "text-leather-800", "border", "border-leather-200");
         });
+        btn.classList.remove("bg-white", "text-leather-800", "border", "border-leather-200");
+        btn.classList.add("bg-leather-900", "text-leather-50");
+        renderProducts(category);
     }
 
-    saveCart();
-    updateCartUI();
-    toggleCart(true);
+    function applyModalVariant(idx) {
+        const product = products.find(p => p.id === modalProductId);
+        if (!product) return;
 
-    showToast("Added To Bag", `${title} has been added to your shopping bag.`);
-};
+        const parsedIdx = Number(idx);
+        modalActiveIdx = Number.isNaN(parsedIdx) ? 0 : parsedIdx;
+        selectedColorIndex[product.id] = modalActiveIdx;
 
-function saveCart() {
-    try {
-        localStorage.setItem("tegokgatso_cart", JSON.stringify(cart));
-    } catch (_) {
-        // Storage may be unavailable (e.g. private browsing); cart still works for this visit.
-    }
-}
+        const col = product.colors[modalActiveIdx] || product.colors[0];
+        const modalImg = document.getElementById("product-modal-image");
+        const selectEl = document.getElementById("product-modal-color-select");
+        const thumbsEl = document.getElementById("product-modal-thumbs");
 
-function updateCartUI() {
+        modalImg.src = col.image;
+        modalImg.alt = product.name;
+        selectEl.value = String(modalActiveIdx);
 
-    const count = cart.reduce((total, item) => total + item.qty, 0);
+        thumbsEl.innerHTML = product.colors.map((c, i) => `
+            <img src="${c.image}"
+                 alt="${c.label}"
+                 onclick="applyModalVariant(${i})"
+                 class="w-11 h-11 object-contain bg-leather-100 rounded p-1 cursor-pointer ${i === modalActiveIdx ? 'ring-2 ring-amber-gold border border-leather-900' : 'border border-leather-200 opacity-75'}">
+        `).join("");
 
-    document.getElementById("cart-count").innerText = count;
-
-    document.getElementById("cart-items").innerHTML = cart.length
-
-        ? cart.map((item, index) => `
-            <div class="flex gap-3 border-b border-leather-100 pb-3">
-
-                <div class="w-16 h-20 bg-leather-100 rounded overflow-hidden flex-shrink-0">
-                    <img src="${esc(item.img)}" alt="${esc(item.title)}" class="w-full h-full object-contain p-1">
-                </div>
-
-                <div class="flex-grow">
-
-                    <h4 class="font-serif text-xs font-bold">${esc(item.title)}</h4>
-
-                    <p class="text-xs text-leather-500">
-                        Qty: ${item.qty}
-                        ${typeof item.price === "number"
-                            ? ` • ${esc(formatRand(item.price * item.qty))}`
-                            : " • Price on request"}
-                    </p>
-
-                    <div class="flex gap-2 mt-2">
-                        <button onclick="changeQty(${index},-1)" class="px-2 border rounded">−</button>
-                        <button onclick="changeQty(${index},1)" class="px-2 border rounded">+</button>
-                        <button onclick="removeFromCart(${index})" class="ml-auto text-red-700 text-xs">Remove</button>
-                    </div>
-
-                </div>
-
-            </div>
-        `).join("")
-
-        : `<p class="text-center text-sm text-leather-500 py-12">Your shopping bag is currently empty.</p>`;
-
-    const totalRow = document.getElementById("cart-total-row");
-    const total = cartTotal();
-
-    if (total > 0) {
-        document.getElementById("cart-total").innerText =
-            formatRand(total) + (cartHasUnpriced() ? " +" : "");
-        totalRow.classList.remove("hidden");
-        totalRow.classList.add("flex");
-    } else {
-        totalRow.classList.add("hidden");
-        totalRow.classList.remove("flex");
-    }
-}
-
-window.changeQty = (index, delta) => {
-
-    if (!cart[index]) return;
-
-    cart[index].qty += delta;
-
-    if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
+        renderProducts(currentFilter);
     }
 
-    saveCart();
-    updateCartUI();
-};
+    document.getElementById("product-modal-color-select").addEventListener("change", function () {
+        applyModalVariant(this.value);
+    });
 
-window.removeFromCart = index => {
+    function openProductModal(productId, colorIdx = 0) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
 
-    if (!cart[index]) return;
+        modalProductId = product.id;
+        modalActiveIdx = colorIdx;
 
-    cart.splice(index, 1);
-    saveCart();
-    updateCartUI();
-};
+        const selectEl = document.getElementById("product-modal-color-select");
+        selectEl.innerHTML = product.colors.map((c, i) => `
+            <option value="${i}">${formatColorOptionLabel(c.label, i)}</option>
+        `).join("");
 
-window.toggleCart = forceOpen => {
+        document.getElementById("product-modal-color-label").textContent =
+            `Select Colour (${product.colors.length} Available)`;
+        document.getElementById("product-modal-category").textContent = product.categoryLabel;
+        document.getElementById("product-modal-title").textContent = product.name;
+        document.getElementById("product-modal-price").textContent = formatZAR(product.price);
+        document.getElementById("product-modal-description").textContent = product.description;
 
-    const modal = document.getElementById("cart-modal");
-    const panel = document.getElementById("cart-panel");
+        applyModalVariant(colorIdx);
 
-    const open = forceOpen ?? modal.classList.contains("invisible");
+        const cartBtn = document.getElementById("product-modal-cart-button");
+        cartBtn.onclick = () => {
+            addToCart(product.id, modalActiveIdx);
+            closeProductModal();
+        };
 
-    if (open) {
+        const modal = document.getElementById("product-modal");
+        const content = document.getElementById("product-modal-content");
         modal.classList.remove("invisible", "opacity-0", "pointer-events-none");
-        panel.classList.remove("translate-x-full");
-    } else {
+        content.classList.remove("scale-95");
+        content.classList.add("scale-100");
+    }
+
+    function closeProductModal() {
+        const modal = document.getElementById("product-modal");
+        const content = document.getElementById("product-modal-content");
         modal.classList.add("invisible", "opacity-0", "pointer-events-none");
-        panel.classList.add("translate-x-full");
-    }
-};
-
-window.toggleMobileMenu = () => {
-    document.getElementById("mobile-menu").classList.toggle("hidden");
-};
-
-
-/* ============================================================
-   CHECKOUT
-============================================================ */
-
-window.beginCheckout = () => {
-
-    if (!cart.length) {
-        showToast("Bag is Empty", "Please add products to your bag before checking out.", false);
-        return;
+        content.classList.remove("scale-100");
+        content.classList.add("scale-95");
     }
 
-    if (!currentUser) {
-        toggleCart(false);
-        openAccountModal();
-        if (!firebaseReady()) return;
-        showToast("Account Required", "Please sign in or create an account to proceed to checkout.", false);
-        return;
-    }
-
-    const firstName = currentProfile?.firstName || currentUser.displayName || "Customer";
-    const surname = currentProfile?.surname || "";
-
-    document.getElementById("checkout-customer").innerText = `${firstName} ${surname}`.trim();
-
-    document.getElementById("checkout-customer-contact").innerText =
-        `${currentUser.email} | ${currentProfile?.phone || "No phone"}`;
-
-    if (currentProfile) {
-        if (currentProfile.location) document.getElementById("address-suburb").value = currentProfile.location;
-        if (currentProfile.city) document.getElementById("address-city").value = currentProfile.city;
-        if (currentProfile.province) document.getElementById("address-province").value = currentProfile.province;
-    }
-
-    const total = cartTotal();
-
-    document.getElementById("checkout-summary").innerHTML = `
-        <p class="font-bold border-b border-leather-800 pb-2 mb-2 text-amber-gold">ITEMS IN ORDER:</p>
-
-        ${cart.map(item => `
-            <div class="flex justify-between gap-4">
-                <span>${esc(item.title)} (x${item.qty})</span>
-                <span>${typeof item.price === "number"
-                    ? esc(formatRand(item.price * item.qty))
-                    : "Price on request"}</span>
-            </div>
-        `).join("")}
-
-        ${total > 0 ? `
-            <div class="flex justify-between border-t border-leather-800 pt-2 mt-2 font-bold text-amber-gold">
-                <span>TOTAL${cartHasUnpriced() ? " (priced items)" : ""}</span>
-                <span>${esc(formatRand(total))}</span>
-            </div>` : ""}
-    `;
-
-    toggleCart(false);
-
-    const modal = document.getElementById("checkout-modal");
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-
-    toggleDeliveryFields();
-};
-
-window.closeCheckoutModal = () => {
-    const modal = document.getElementById("checkout-modal");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-};
-
-window.toggleDeliveryFields = () => {
-
-    const selectedMethod =
-        document.querySelector('input[name="deliveryMethod"]:checked')?.value;
-
-    const deliveryFields = document.getElementById("delivery-fields");
-    const requiredInputs = deliveryFields.querySelectorAll("input");
-
-    if (selectedMethod === "Courier Delivery") {
-        deliveryFields.classList.remove("hidden");
-        requiredInputs.forEach(i => i.setAttribute("required", "true"));
-    } else {
-        deliveryFields.classList.add("hidden");
-        requiredInputs.forEach(i => i.removeAttribute("required"));
-    }
-};
-
-
-/* ============================================================
-   PLACE ORDER + WHATSAPP
-============================================================ */
-
-document.getElementById("checkout-form").addEventListener("submit", async (e) => {
-
-    e.preventDefault();
-
-    if (!currentUser) {
-        showToast("Account Required", "Please sign in before placing an order.", false);
-        return;
-    }
-
-    const btn = document.getElementById("place-order-btn");
-    const errBox = document.getElementById("checkout-error");
-
-    errBox.classList.add("hidden");
-
-    btn.disabled = true;
-    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Placing Order...`;
-
-    // Open the WhatsApp window now (directly from the click) so pop-up
-    // blockers don't stop it after the database save finishes.
-    const waWindow = window.open("", "_blank");
-
-    try {
-
-        const deliveryMethod =
-            document.querySelector('input[name="deliveryMethod"]:checked').value;
-
-        const notes = document.getElementById("order-notes").value.trim();
-
-        let addressData = null;
-
-        if (deliveryMethod === "Courier Delivery") {
-            addressData = {
-                line1: document.getElementById("address-line1").value.trim(),
-                suburb: document.getElementById("address-suburb").value.trim(),
-                city: document.getElementById("address-city").value.trim(),
-                postal: document.getElementById("address-postal").value.trim(),
-                province: document.getElementById("address-province").value.trim()
-            };
-        }
-
-        const firstName = currentProfile?.firstName || currentUser.displayName || "Customer";
-        const surname = currentProfile?.surname || "";
-        const fullName = `${firstName} ${surname}`.trim();
-        const phone = currentProfile?.phone || "N/A";
-
-        const total = cartTotal();
-
-        const orderData = {
-            userId: currentUser.uid,
-            customerName: fullName,
-            customerEmail: currentUser.email,
-            customerPhone: phone,
-            whatsappRecipient: DEFAULT_WHATSAPP,
-            items: cart.map(item => ({
-                title: item.title,
-                img: item.img,
-                qty: item.qty,
-                price: typeof item.price === "number" ? item.price : null
-            })),
-            totalPricedAmount: total,
-            hasUnpricedItems: cartHasUnpriced(),
-            deliveryMethod: deliveryMethod,
-            address: addressData,
-            notes: notes,
-            status: "Awaiting Payment",
-            createdAt: serverTimestamp()
-        };
-
-        const docRef = await addDoc(collection(db, "orders"), orderData);
-        const orderId = docRef.id;
-
-        /* ---------------- WHATSAPP MESSAGE ---------------- */
-
-        let message = `*NEW ORDER - TEGOKGATSO LEATHER BAGS*\n`;
-        message += `*Order ID:* ${orderId}\n\n`;
-
-        message += `*Customer Details:*\n`;
-        message += `• Name: ${fullName}\n`;
-        message += `• Email: ${currentUser.email}\n`;
-        message += `• Phone: ${phone}\n\n`;
-
-        message += `*Order Items:*\n`;
-
-        cart.forEach((item, index) => {
-            const priceText = typeof item.price === "number"
-                ? ` - ${formatRand(item.price * item.qty)}`
-                : " - Price on request";
-            message += `${index + 1}. ${item.title} (Qty: ${item.qty})${priceText}\n`;
-        });
-
-        if (total > 0) {
-            message += `\n*Total${cartHasUnpriced() ? " (priced items)" : ""}:* ${formatRand(total)}\n`;
-        }
-
-        message += `\n*Receiving Method:* ${deliveryMethod}\n`;
-
-        if (deliveryMethod === "Courier Delivery" && addressData) {
-            message += `*Delivery Address:*\n`;
-            message += `${addressData.line1}, ${addressData.suburb}, ${addressData.city}, ${addressData.province}, ${addressData.postal}\n`;
-        }
-
-        if (notes) {
-            message += `\n*Order Notes:* ${notes}\n`;
-        }
-
-        message += `\nThank you! Please provide payment instructions to finalize the order.`;
-
-        const waUrl = `https://wa.me/${DEFAULT_WHATSAPP}?text=${encodeURIComponent(message)}`;
-
-        document.getElementById("success-order-id").innerText = orderId;
-
-        document.getElementById("success-whatsapp-btn").onclick = () => {
-            window.open(waUrl, "_blank");
-        };
-
-        closeCheckoutModal();
-
-        cart = [];
-        saveCart();
+    function saveCart() {
+        localStorage.setItem("tegokgatso_cart", JSON.stringify(cart));
         updateCartUI();
+    }
 
-        document.getElementById("order-notes").value = "";
+    function addToCart(productId, colorIdx = 0) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        const col = product.colors[colorIdx] || product.colors[0];
+        const skuKey = `${product.id}__${col.label}`;
 
-        // Growth Engine: count this WhatsApp order in the TegoKgatso sheet
-        if (window.growthEngine) window.growthEngine.track("whatsapp_order", { detail: orderId });
-
-        const successModal = document.getElementById("success-modal");
-        successModal.classList.remove("hidden");
-        successModal.classList.add("flex");
-
-        if (waWindow && !waWindow.closed) {
-            waWindow.location.href = waUrl;
+        const existing = cart.find(item => item.skuKey === skuKey);
+        if (existing) {
+            existing.qty += 1;
         } else {
-            window.open(waUrl, "_blank");
+            cart.push({
+                skuKey,
+                productId: product.id,
+                colorLabel: col.label,
+                image: col.image,
+                qty: 1
+            });
+        }
+        saveCart();
+        toggleCart(true);
+    }
+
+    function updateQty(skuKey, delta) {
+        const item = cart.find(i => i.skuKey === skuKey);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+            cart = cart.filter(i => i.skuKey !== skuKey);
+        }
+        saveCart();
+    }
+
+    function updateCartUI() {
+        const countEl = document.getElementById("cart-count");
+        const itemsEl = document.getElementById("cart-items");
+        const totalRow = document.getElementById("cart-total-row");
+        const totalEl = document.getElementById("cart-total");
+
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        countEl.textContent = totalQty;
+
+        if (cart.length === 0) {
+            itemsEl.innerHTML = `
+                <div class="text-center py-12 text-leather-500">
+                    <i class="fa-solid fa-bag-shopping text-4xl mb-3 text-leather-300"></i>
+                    <p class="font-serif text-sm">Your shopping bag is empty.</p>
+                </div>`;
+            totalRow.classList.add("hidden");
+            return;
         }
 
-    } catch (err) {
+        let grandTotal = 0;
+        itemsEl.innerHTML = cart.map(item => {
+            const product = products.find(p => p.id === item.productId);
+            if (!product) return "";
+            const lineTotal = product.price * item.qty;
+            grandTotal += lineTotal;
 
-        console.error("Error placing order:", err);
+            return `
+                <div class="flex gap-3 items-center border-b border-leather-100 pb-3">
+                    <img src="${item.image}"
+                         alt="${product.name}"
+                         class="w-16 h-20 object-contain bg-leather-100 rounded-sm p-1">
+                    <div class="flex-grow">
+                        <h4 class="font-serif text-xs sm:text-sm font-bold text-leather-900">${product.name}</h4>
+                        <p class="text-[10px] uppercase tracking-wider text-leather-500">${item.colorLabel}</p>
+                        <p class="text-xs text-leather-700 font-semibold mt-0.5">${formatZAR(product.price)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="updateQty('${item.skuKey}', -1)" class="w-6 h-6 border border-leather-300 rounded text-xs font-bold">-</button>
+                            <span class="text-xs font-semibold">${item.qty}</span>
+                            <button onclick="updateQty('${item.skuKey}', 1)" class="w-6 h-6 border border-leather-300 rounded text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                    <div class="text-right font-serif text-xs sm:text-sm font-bold text-leather-900">
+                        ${formatZAR(lineTotal)}
+                    </div>
+                </div>`;
+        }).join("");
 
-        if (waWindow && !waWindow.closed) waWindow.close();
-
-        errBox.innerText = "Error placing order: " + err.message;
-        errBox.classList.remove("hidden");
-
-    } finally {
-
-        btn.disabled = false;
-        btn.innerHTML = `
-            <i class="fa-brands fa-whatsapp text-lg"></i>
-            <span>Place Order via WhatsApp</span>
-        `;
-    }
-});
-
-
-/* ============================================================
-   SUCCESS MODAL
-============================================================ */
-
-window.closeSuccessModal = () => {
-    const modal = document.getElementById("success-modal");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-};
-
-
-/* ============================================================
-   PASSWORD VISIBILITY
-============================================================ */
-
-window.togglePasswordVisibility = (inputId, iconId) => {
-
-    const input = document.getElementById(inputId);
-    const icon = document.getElementById(iconId);
-
-    if (input.type === "password") {
-        input.type = "text";
-        icon.className = "fa-solid fa-eye-slash";
-    } else {
-        input.type = "password";
-        icon.className = "fa-solid fa-eye";
-    }
-};
-
-
-/* ============================================================
-   CUSTOMER AUTHENTICATION
-============================================================ */
-
-const customerProfileRef = (uid) => doc(db, "customers", uid);
-
-function clearAuthMessages() {
-    document.getElementById("signin-error")?.classList.add("hidden");
-    document.getElementById("signup-error")?.classList.add("hidden");
-    document.getElementById("reset-message")?.classList.add("hidden");
-}
-
-function setAuthMessage(id, message, success = false) {
-    const box = document.getElementById(id);
-    if (!box) return;
-
-    box.innerText = message;
-    box.classList.remove("hidden", "text-red-700", "bg-red-50", "text-green-700", "bg-green-50");
-    box.classList.add(success ? "text-green-700" : "text-red-700");
-    box.classList.add(success ? "bg-green-50" : "bg-red-50");
-}
-
-function setAuthButtonLoading(buttonId, loading, text) {
-    const button = document.getElementById(buttonId);
-    if (!button) return;
-
-    button.disabled = loading;
-    button.innerText = loading ? "Please wait..." : text;
-    button.classList.toggle("opacity-60", loading);
-    button.classList.toggle("cursor-not-allowed", loading);
-}
-
-window.showCustomerSignIn = () => {
-    clearAuthMessages();
-
-    document.getElementById("auth-tabs").classList.remove("hidden");
-    document.getElementById("signin-form").classList.remove("hidden");
-    document.getElementById("signup-form").classList.add("hidden");
-    document.getElementById("reset-form").classList.add("hidden");
-    document.getElementById("account-logged-in").classList.add("hidden");
-
-    document.getElementById("signin-tab").className =
-        "py-2 rounded bg-leather-900 text-white text-xs uppercase tracking-wider font-bold";
-
-    document.getElementById("signup-tab").className =
-        "py-2 rounded border border-leather-200 text-leather-800 text-xs uppercase tracking-wider font-bold";
-};
-
-window.showLoggedInAccount = () => {
-    if (!currentUser) {
-        showCustomerSignIn();
-        return;
+        totalEl.textContent = formatZAR(grandTotal);
+        totalRow.classList.remove("hidden");
     }
 
-    clearAuthMessages();
-
-    document.getElementById("auth-tabs").classList.add("hidden");
-    document.getElementById("signin-form").classList.add("hidden");
-    document.getElementById("signup-form").classList.add("hidden");
-    document.getElementById("reset-form").classList.add("hidden");
-    document.getElementById("account-logged-in").classList.remove("hidden");
-
-    const firstName = currentProfile?.firstName || currentUser.displayName || "Customer";
-    const surname = currentProfile?.surname || "";
-
-    document.getElementById("account-name").innerText = `${firstName} ${surname}`.trim();
-    document.getElementById("account-email").innerText = currentUser.email || "";
-
-    document.getElementById("profile-first").innerText = currentProfile?.firstName || currentUser.displayName || "";
-    document.getElementById("profile-surname").innerText = currentProfile?.surname || "";
-    document.getElementById("profile-phone").innerText = currentProfile?.phone || "";
-    document.getElementById("profile-location").innerText = currentProfile?.location || "";
-    document.getElementById("profile-city").innerText = currentProfile?.city || "";
-    document.getElementById("profile-province").innerText = currentProfile?.province || "";
-
-    const verificationBox = document.getElementById("verification-box");
-    const verificationTitle = document.getElementById("verification-title");
-    const verificationText = document.getElementById("verification-text");
-    const verificationIcon = document.getElementById("verification-icon");
-    const verificationActions = document.getElementById("verification-actions");
-
-    if (currentUser.emailVerified) {
-        verificationBox.className = "mt-5 p-4 rounded-lg bg-green-50 border border-green-200";
-        verificationIcon.className = "fa-solid fa-circle-check text-green-700 mt-1";
-        verificationTitle.className = "font-bold text-xs text-green-900";
-        verificationTitle.innerText = "Email verified";
-        verificationText.className = "text-[11px] text-green-700 mt-1";
-        verificationText.innerText = "Your email address has been successfully verified.";
-        verificationActions.classList.add("hidden");
-    } else {
-        verificationBox.className = "mt-5 p-4 rounded-lg bg-amber-50 border border-amber-200";
-        verificationIcon.className = "fa-solid fa-envelope text-amber-700 mt-1";
-        verificationTitle.className = "font-bold text-xs text-leather-900";
-        verificationTitle.innerText = "Verify your email";
-        verificationText.className = "text-[11px] text-leather-700 mt-1";
-        verificationText.innerText =
-            "We have sent a verification email to your email address. You can continue shopping while waiting.";
-        verificationActions.classList.remove("hidden");
-    }
-};
-
-window.showPasswordReset = () => {
-    clearAuthMessages();
-
-    document.getElementById("auth-tabs").classList.add("hidden");
-    document.getElementById("signin-form").classList.add("hidden");
-    document.getElementById("signup-form").classList.add("hidden");
-    document.getElementById("account-logged-in").classList.add("hidden");
-    document.getElementById("reset-form").classList.remove("hidden");
-
-    const signinEmail = document.getElementById("signin-email").value.trim();
-    if (signinEmail) {
-        document.getElementById("reset-email").value = signinEmail;
-    }
-};
-
-document.getElementById("signin-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const email = document.getElementById("signin-email").value.trim();
-    const password = document.getElementById("signin-password").value;
-
-    if (!email || !password) return;
-    if (!firebaseReady()) return;
-
-    setAuthButtonLoading("signin-btn", true, "Sign In");
-
-    try {
-        const credential = await signInWithEmailAndPassword(auth, email, password);
-
-        currentUser = credential.user;
-
-        try {
-            await reload(currentUser);
-        } catch (_) {
-            // Sign-in succeeded; continue even if reload fails.
-        }
-
-        currentUser = auth.currentUser;
-
-        if (!currentUser) {
-            throw new Error("Login completed but the customer session could not be loaded.");
-        }
-
-        const profileSnap = await getDoc(customerProfileRef(currentUser.uid));
-        currentProfile = profileSnap.exists() ? profileSnap.data() : null;
-
-        document.getElementById("signin-password").value = "";
-
-        showLoggedInAccount();
-        updateAccountLabel();
-
-        showToast("Welcome Back", `You are now signed in as ${currentUser.email}.`, true);
-
-    } catch (error) {
-        console.error("Customer sign-in error:", error);
-
-        let message = "Unable to sign in. Please check your email and password.";
-
-        if (error.code === "auth/invalid-credential" ||
-            error.code === "auth/wrong-password" ||
-            error.code === "auth/user-not-found") {
-            message = "Incorrect email or password.";
-        } else if (error.code === "auth/invalid-email") {
-            message = "Please enter a valid email address.";
-        } else if (error.code === "auth/too-many-requests") {
-            message = "Too many login attempts. Please wait a moment and try again.";
-        } else if (error.code === "auth/network-request-failed") {
-            message = "Network error. Please check your internet connection and try again.";
-        } else if (error.message) {
-            message = error.message;
-        }
-
-        setAuthMessage("signin-error", message, false);
-
-    } finally {
-        setAuthButtonLoading("signin-btn", false, "Sign In");
-    }
-});
-
-document.getElementById("signup-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const firstName = document.getElementById("signup-first").value.trim();
-    const surname = document.getElementById("signup-surname").value.trim();
-    const email = document.getElementById("signup-email").value.trim();
-    const phone = document.getElementById("signup-phone").value.trim();
-    const location = document.getElementById("signup-location").value.trim();
-    const city = document.getElementById("signup-city").value.trim();
-    const province = document.getElementById("signup-province").value.trim();
-    const password = document.getElementById("signup-password").value;
-
-    if (!firebaseReady()) return;
-
-    setAuthButtonLoading("signup-btn", true, "Create Account");
-
-    try {
-        const credential = await createUserWithEmailAndPassword(auth, email, password);
-
-        currentUser = credential.user;
-
-        await updateProfile(currentUser, { displayName: firstName });
-
-        const profileData = {
-            uid: currentUser.uid,
-            firstName,
-            surname,
-            email,
-            phone,
-            location,
-            city,
-            province,
-            createdAt: serverTimestamp()
-        };
-
-        await setDoc(customerProfileRef(currentUser.uid), profileData, { merge: true });
-
-        // Keep a local copy without the serverTimestamp() placeholder.
-        currentProfile = { ...profileData, createdAt: null };
-
-        try {
-            await sendEmailVerification(currentUser);
-        } catch (verificationError) {
-            console.warn("Verification email could not be sent:", verificationError);
-        }
-
-        document.getElementById("signup-form").reset();
-
-        showLoggedInAccount();
-        updateAccountLabel();
-
-        showToast("Account Created", "Your customer account has been created successfully.", true);
-
-    } catch (error) {
-        console.error("Customer signup error:", error);
-
-        let message = "Unable to create your account. Please try again.";
-
-        if (error.code === "auth/email-already-in-use") {
-            message = "An account with this email already exists. Please sign in instead.";
-        } else if (error.code === "auth/weak-password") {
-            message = "Password must be at least 6 characters.";
-        } else if (error.code === "auth/invalid-email") {
-            message = "Please enter a valid email address.";
-        } else if (error.code === "auth/network-request-failed") {
-            message = "Network error. Please check your internet connection and try again.";
-        } else if (error.message) {
-            message = error.message;
-        }
-
-        setAuthMessage("signup-error", message, false);
-
-    } finally {
-        setAuthButtonLoading("signup-btn", false, "Create Account");
-    }
-});
-
-document.getElementById("reset-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const email = document.getElementById("reset-email").value.trim();
-    const messageBox = document.getElementById("reset-message");
-
-    if (!email) return;
-    if (!firebaseReady()) return;
-
-    try {
-        await sendPasswordResetEmail(auth, email);
-
-        messageBox.innerText = "Password reset email sent. Please check your inbox and spam folder.";
-        messageBox.className = "text-xs p-3 rounded text-green-700 bg-green-50";
-
-    } catch (error) {
-        console.error("Password reset error:", error);
-
-        messageBox.innerText = error.code === "auth/user-not-found"
-            ? "No customer account was found with this email address."
-            : "We could not send the reset email. Please check the email address and try again.";
-
-        messageBox.className = "text-xs p-3 rounded text-red-700 bg-red-50";
-    }
-});
-
-window.checkEmailVerification = async (showMessage = false) => {
-    if (!auth || !auth.currentUser) return;
-
-    try {
-        await reload(auth.currentUser);
-        currentUser = auth.currentUser;
-
-        if (currentUser.emailVerified) {
-            showLoggedInAccount();
-            if (showMessage) {
-                showToast("Email Verified", "Your email address is now verified.", true);
-            }
-        } else if (showMessage) {
-            showToast("Not Verified Yet", "Please check your email and click the verification link.", false);
-        }
-    } catch (error) {
-        console.error("Verification check error:", error);
-        if (showMessage) {
-            showToast("Verification Check Failed", "Please try again.", false);
-        }
-    }
-};
-
-window.resendVerificationEmail = async () => {
-    if (!auth || !auth.currentUser) {
-        showCustomerSignIn();
-        return;
-    }
-
-    try {
-        await sendEmailVerification(auth.currentUser);
-        showToast("Verification Sent", "A new verification email has been sent.", true);
-    } catch (error) {
-        console.error("Resend verification error:", error);
-        showToast("Could Not Send", "Please wait a moment and try again.", false);
-    }
-};
-
-window.signOutCustomer = async () => {
-    try {
-        if (!firebaseReady()) return;
-        await signOut(auth);
-
-        currentUser = null;
-        currentProfile = null;
-
-        showCustomerSignIn();
-        updateAccountLabel();
-
-        showToast("Signed Out", "You have been signed out of your customer account.", true);
-    } catch (error) {
-        console.error("Customer sign-out error:", error);
-        showToast("Sign Out Failed", "Please try again.", false);
-    }
-};
-
-function updateAccountLabel() {
-    const label = document.getElementById("account-label");
-    if (!label) return;
-
-    label.innerText = currentUser
-        ? (currentProfile?.firstName || currentUser.displayName || "Account")
-        : "Account";
-}
-
-/* Restore the customer session whenever the page loads. */
-async function handleAuthChange(user) {
-    currentUser = user || null;
-    currentProfile = null;
-
-    if (user) {
-        try {
-            const profileSnap = await getDoc(customerProfileRef(user.uid));
-            currentProfile = profileSnap.exists() ? profileSnap.data() : null;
-        } catch (error) {
-            console.error("Could not load customer profile:", error);
-        }
-    }
-
-    updateAccountLabel();
-
-    const modal = document.getElementById("account-modal");
-    if (modal && !modal.classList.contains("hidden")) {
-        if (currentUser) {
-            showLoggedInAccount();
+    function toggleCart(forceOpen = false) {
+        const modal = document.getElementById("cart-modal");
+        const panel = document.getElementById("cart-panel");
+        const isClosed = modal.classList.contains("invisible");
+
+        if (forceOpen || isClosed) {
+            modal.classList.remove("invisible", "opacity-0", "pointer-events-none");
+            panel.classList.remove("translate-x-full");
         } else {
-            showCustomerSignIn();
+            modal.classList.add("invisible", "opacity-0", "pointer-events-none");
+            panel.classList.add("translate-x-full");
         }
     }
-}
 
+    function beginCheckout() {
+        if (cart.length === 0) return;
+        let total = 0;
+        const lines = cart.map(item => {
+            const p = products.find(prod => prod.id === item.productId);
+            if (!p) return "";
+            const sub = p.price * item.qty;
+            total += sub;
+            return `- ${p.name} [${item.colorLabel}] (x${item.qty}) - ${formatZAR(sub)}`;
+        }).filter(Boolean);
 
-/* ============================================================
-   ACCOUNT MODAL
-============================================================ */
-
-window.openAccountModal = () => {
-    const modal = document.getElementById("account-modal");
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-
-    if (currentUser) {
-        showLoggedInAccount();
-    } else {
-        showCustomerSignIn();
+        const message = `Hello TegoKgatso Leather Bags! I would like to order:\n\n${lines.join("\n")}\n\nTotal: ${formatZAR(total)}`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
     }
-};
 
-window.closeAccountModal = () => {
-    const modal = document.getElementById("account-modal");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-};
+    function connectToWhatsApp() {
+        const message = "Hello TegoKgatso Leather Bags! I would like to inquire about your genuine leather bag collection.";
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    }
 
-window.showAuthTab = tab => {
+    function toggleMobileMenu() {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
 
-    clearAuthMessages();
+    function openAccountModal() {
+        const modal = document.getElementById("account-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+    }
 
-    document.getElementById("reset-form").classList.add("hidden");
-    document.getElementById("account-logged-in").classList.add("hidden");
-    document.getElementById("auth-tabs").classList.remove("hidden");
+    function closeAccountModal() {
+        const modal = document.getElementById("account-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+    }
 
-    document.getElementById("signin-form").classList.toggle("hidden", tab !== "signin");
-    document.getElementById("signup-form").classList.toggle("hidden", tab !== "signup");
+    function showAuthTab(tab) {
+        document.getElementById("signin-form").classList.toggle("hidden", tab !== "signin");
+        document.getElementById("signup-form").classList.toggle("hidden", tab !== "signup");
+        document.getElementById("reset-form").classList.add("hidden");
 
-    const active = "py-2 rounded bg-leather-900 text-white text-xs uppercase tracking-wider font-bold";
-    const inactive = "py-2 rounded border border-leather-200 text-leather-800 text-xs uppercase tracking-wider font-bold";
+        const signinTab = document.getElementById("signin-tab");
+        const signupTab = document.getElementById("signup-tab");
+        if (tab === "signin") {
+            signinTab.className = "py-2 rounded bg-leather-900 text-white text-xs uppercase tracking-wider font-bold";
+            signupTab.className = "py-2 rounded border border-leather-200 text-leather-800 text-xs uppercase tracking-wider font-bold";
+        } else {
+            signupTab.className = "py-2 rounded bg-leather-900 text-white text-xs uppercase tracking-wider font-bold";
+            signinTab.className = "py-2 rounded border border-leather-200 text-leather-800 text-xs uppercase tracking-wider font-bold";
+        }
+    }
 
-    document.getElementById("signin-tab").className = tab === "signin" ? active : inactive;
-    document.getElementById("signup-tab").className = tab === "signup" ? active : inactive;
-};
+    function showPasswordReset() {
+        document.getElementById("signin-form").classList.add("hidden");
+        document.getElementById("signup-form").classList.add("hidden");
+        document.getElementById("reset-form").classList.remove("hidden");
+    }
 
+    function togglePasswordVisibility(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.replace("fa-eye-slash", "fa-eye");
+        }
+    }
 
-/* Close any open popup with the Escape key */
-document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    closeProductModal();
-    closeAccountModal();
-    closeCheckoutModal();
-    toggleCart(false);
-});
-
-
-// Render collection on load
-renderProducts();
-updateCartUI();
-
-
-/* ============================================================
-   LOAD FIREBASE (after the collection is already on screen)
-============================================================ */
-
-try {
-
-    const FB = "https://www.gstatic.com/firebasejs/10.8.0/";
-
-    const [fbApp, fbAuth, fbStore] = await Promise.all([
-        import(FB + "firebase-app.js"),
-        import(FB + "firebase-auth.js"),
-        import(FB + "firebase-firestore.js")
-    ]);
-
-    ({ initializeApp } = fbApp);
-
-    ({
-        getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-        onAuthStateChanged, signOut, updateProfile, sendEmailVerification,
-        sendPasswordResetEmail, reload
-    } = fbAuth);
-
-    ({
-        getFirestore, doc, setDoc, getDoc, addDoc, collection, serverTimestamp
-    } = fbStore);
-
-    app = initializeApp(firebaseConfig);
-    auth = getAuth(app);
-    db = getFirestore(app);
-
-    onAuthStateChanged(auth, handleAuthChange);
-
-} catch (error) {
-
-    console.error("Firebase could not be loaded:", error);
-
-    showToast(
-        "Offline Mode",
-        "You can browse the collection, but sign in and checkout need an internet connection. Please refresh the page to try again.",
-        false
-    );
-}
-
+    renderProducts();
+    updateCartUI();
 </script>
-
-<!-- Growth Engine tracker: replace the link with TegoKgatso's own Web app URL (ends in /exec) -->
-<script src="growth.js" data-endpoint="https://script.google.com/macros/s/AKfycbykOlY8B41PLvmWq_ktFEIQMKSaFKK5pzlfsreatgNylFwu4es013gsOJMtM13Wu-Ko/exec" defer></script>
 
 </body>
 </html>
