@@ -1299,13 +1299,12 @@
                         <div class="flex items-center gap-2 mb-3 flex-wrap">
                             ${product.colors.map((c, idx) => `
                                 <img src="${c.image}"
-                                     alt="${c.label}"
-                                     title="${c.label}"
+                                     alt="${product.name} colour ${idx + 1}"
                                      onclick="selectColor('${product.id}', ${idx}, event)"
                                      class="color-thumb ${idx === activeIdx ? 'ring-2 ring-amber-gold border border-leather-900' : 'border border-leather-200 opacity-75 hover:opacity-100'}">
                             `).join("")}
                             <span class="text-[11px] uppercase tracking-wider text-leather-600 font-semibold ml-1">
-                                ${product.colors.length} COLOURS · ${activeColor.label}
+                                ${product.colors.length} ${product.colors.length === 1 ? "COLOUR" : "COLOURS"}
                             </span>
                         </div>
 
