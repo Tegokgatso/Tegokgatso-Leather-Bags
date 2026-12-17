@@ -1358,12 +1358,13 @@
                                 title="Quick View">
                             <i class="fa-solid fa-eye"></i>
                         </button>
-                        <button onclick="enquireAboutBag('${product.id}', ${activeIdx})"
-                                class="border border-green-600 text-green-700 hover:bg-green-600 hover:text-white px-3 py-2.5 rounded-sm text-sm transition"
-                                title="Enquire on WhatsApp" aria-label="Enquire about ${product.name} on WhatsApp">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </button>
                     </div>
+                    <button onclick="enquireAboutBag('${product.id}', ${activeIdx})"
+                            class="mt-2 w-full bg-green-600 hover:bg-green-700 text-white py-2.5 px-3 rounded-sm text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition flex items-center justify-center gap-1.5"
+                            title="Enquire on WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Enquire on WhatsApp</span>
+                    </button>
                 </div>
             </div>
         `;
