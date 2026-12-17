@@ -551,6 +551,13 @@
                     <span>Add To Bag</span>
                 </button>
 
+                <button type="button"
+                        onclick="enquireAboutBag(modalProductId, modalActiveIdx)"
+                        class="mt-2 w-full border border-green-600 text-green-700 hover:bg-green-600 hover:text-white px-4 py-3 rounded-sm text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Enquire About This Bag</span>
+                </button>
+
             </div>
 
         </div>
@@ -1351,6 +1358,11 @@
                                 title="Quick View">
                             <i class="fa-solid fa-eye"></i>
                         </button>
+                        <button onclick="enquireAboutBag('${product.id}', ${activeIdx})"
+                                class="border border-green-600 text-green-700 hover:bg-green-600 hover:text-white px-3 py-2.5 rounded-sm text-sm transition"
+                                title="Enquire on WhatsApp" aria-label="Enquire about ${product.name} on WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1826,6 +1838,30 @@
         const modal = document.getElementById("success-modal");
         modal.classList.add("hidden");
         modal.classList.remove("flex");
+    }
+
+    /* WhatsApp enquiry about one specific bag and colour */
+    function enquireAboutBag(productId, colorIdx = 0) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        const idx = Number(colorIdx) || 0;
+        const col = product.colors[idx] || product.colors[0];
+        const photoLink = new URL(col.image, window.location.href).href;
+
+        let price = formatZAR(priceOf(product));
+        if (onSale(product)) price += ` (sale price, was ${formatZAR(product.price)})`;
+
+        let message = `Hello TegoKgatso Leather Bags! I am interested in this bag:\n\n`;
+        message += `*Bag:* ${product.name}\n`;
+        if (product.colors.length > 1) {
+            message += `*Colour:* Colour ${idx + 1} of ${product.colors.length}\n`;
+        }
+        message += `*Price:* ${price}\n`;
+        message += `*Photo:* ${photoLink}\n\n`;
+        message += `Please send me more information.`;
+
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
     }
 
     function connectToWhatsApp() {
